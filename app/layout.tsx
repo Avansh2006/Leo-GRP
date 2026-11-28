@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 import { cookies } from 'next/headers'
 import { Analytics } from '@vercel/analytics/react'
 import './globals.css'
@@ -17,7 +17,8 @@ import { LANG_COOKIE, DEFAULT_LANG, isLang } from '@/i18n/languages'
 import { PACK_ID_RE } from '@/utils/packValidation'
 import { ServerProvider } from '@/servers/ServerContext'
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin', 'cyrillic'], variable: '--font-sans', display: 'swap' })
+const mono = JetBrains_Mono({ subsets: ['latin', 'cyrillic'], variable: '--font-mono', display: 'swap' })
 
 export const metadata: Metadata = {
   title: 'LEO-GRP — Operations Center',
@@ -47,7 +48,7 @@ export default function RootLayout({
 
   return (
     <html lang={lang} className="dark">
-      <body className={`${inter.className} bg-background text-on-surface antialiased overflow-hidden`}>
+      <body className={`${inter.variable} ${mono.variable} font-sans bg-background text-on-surface antialiased overflow-hidden`}>
         <ServerProvider serverId={serverId}>
           <I18nProvider initialLang={lang} hasCookie={isLang(cookieLang)} serverDefault={packLang}>
           <ThemeProvider>

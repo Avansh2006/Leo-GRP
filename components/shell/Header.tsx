@@ -50,7 +50,7 @@ export default function Header({ onToggleMobileSidebar }: HeaderProps) {
   ]
 
   const colorSchemes = [
-    { value: 'blue' as const, label: t('color.blue'), color: 'bg-blue-500' },
+    { value: 'blue' as const, label: t('color.blue'), color: 'bg-primary' },
     { value: 'purple' as const, label: t('color.purple'), color: 'bg-purple-500' },
     { value: 'green' as const, label: t('color.green'), color: 'bg-green-500' },
     { value: 'red' as const, label: t('color.red'), color: 'bg-red-500' },
@@ -58,7 +58,7 @@ export default function Header({ onToggleMobileSidebar }: HeaderProps) {
   ]
 
   return (
-    <header className="h-16 px-4 bg-background border-b border-outline-variant flex items-center justify-between sticky top-0 z-30 flex-shrink-0">
+    <header className="h-16 px-4 md:px-6 bg-background/70 backdrop-blur-xl border-b border-outline-variant/70 flex items-center justify-between sticky top-0 z-30 flex-shrink-0">
       {/* Left side: Mobile burger + Title + Search trigger */}
       <div className="flex items-center gap-3 md:gap-5">
         {/* Mobile menu button */}
@@ -74,7 +74,7 @@ export default function Header({ onToggleMobileSidebar }: HeaderProps) {
 
         {/* Section title */}
         <div className="hidden sm:flex items-center gap-2">
-          <span className="font-headline-md text-sm font-bold text-primary tracking-tight">
+          <span className="text-sm font-semibold text-on-surface tracking-tight">
             {getSectionTitle()}
           </span>
         </div>
@@ -82,19 +82,19 @@ export default function Header({ onToggleMobileSidebar }: HeaderProps) {
         {/* Search / Command Palette Button */}
         <button
           onClick={() => setIsCommandPaletteOpen(true)}
-          className="flex items-center gap-2 bg-surface-container-low hover:bg-surface-container border border-outline-variant hover:border-outline rounded px-2.5 sm:px-3 py-1.5 text-on-surface-variant transition-colors group"
+          className="flex items-center gap-2.5 h-9 min-w-0 md:w-72 bg-surface-container-low/80 hover:bg-surface-container border border-outline-variant hover:border-outline/60 rounded-lg px-3 text-on-surface-variant transition-colors group"
           title={t('header.searchHint')}
         >
           <svg className="w-4 h-4 text-outline group-hover:text-primary transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
-          <span className="text-xs font-mono hidden md:inline-block">
+          <span className="text-[13px] hidden md:inline-block truncate flex-1 text-left">
             {t('header.searchLong')}
           </span>
-          <span className="text-xs font-mono md:hidden">
+          <span className="text-[13px] md:hidden">
             {t('header.searchShort')}
           </span>
-          <kbd className="hidden sm:inline-block font-mono text-[10px] bg-surface-variant px-1.5 py-0.5 rounded border border-outline-variant text-on-surface-variant">
+          <kbd className="hidden sm:inline-flex kbd ml-auto whitespace-nowrap">
             Ctrl K
           </kbd>
         </button>

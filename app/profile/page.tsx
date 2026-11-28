@@ -275,8 +275,8 @@ export default function ProfilePage() {
     <div className="max-w-6xl mx-auto">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">Officer Profile</h1>
-          <p className="text-gray-600 dark:text-gray-400">
+          <h1 className="text-4xl font-bold text-primary mb-2">Officer Profile</h1>
+          <p className="text-on-surface-variant">
             Manage your profile, loadouts, and view performance statistics.
           </p>
         </div>
@@ -668,7 +668,7 @@ export default function ProfilePage() {
       {/* Loadouts Card */}
       <div className="card mb-6">
         <div className="flex items-start justify-between mb-4">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">🔫 Custom Loadouts</h2>
+          <h2 className="text-2xl font-bold text-on-surface">🔫 Custom Loadouts</h2>
           <button
             onClick={() => {
               resetLoadoutForm()
@@ -681,7 +681,7 @@ export default function ProfilePage() {
         </div>
 
         {profile.loadouts.length === 0 ? (
-          <p className="text-gray-500 dark:text-gray-400 text-center py-8">
+          <p className="text-on-surface-variant text-center py-8">
             No custom loadouts created yet. Click "Create Loadout" to add your first loadout.
           </p>
         ) : (
@@ -689,14 +689,14 @@ export default function ProfilePage() {
             {profile.loadouts.map((loadout) => (
               <div
                 key={loadout.id}
-                className="border border-gray-200 dark:border-gray-700 rounded-lg p-4"
+                className="border border-outline-variant rounded-lg p-4"
               >
                 <div className="flex items-start justify-between mb-3">
-                  <h3 className="font-bold text-lg text-gray-900 dark:text-gray-100">{loadout.name}</h3>
+                  <h3 className="font-bold text-lg text-on-surface">{loadout.name}</h3>
                   <div className="flex gap-2">
                     <button
                       onClick={() => handleEditLoadout(loadout)}
-                      className="text-blue-600 hover:text-blue-700 text-sm"
+                      className="text-primary hover:text-primary text-sm"
                     >
                       ✏️
                     </button>
@@ -711,9 +711,9 @@ export default function ProfilePage() {
                 
                 {loadout.vests.length > 0 && (
                   <div className="mb-2">
-                    <p className="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">Vests:</p>
+                    <p className="text-xs font-semibold text-on-surface-variant mb-1">Vests:</p>
                     {loadout.vests.map((vest, idx) => (
-                      <span key={idx} className="inline-block bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded text-xs mr-1 mb-1">
+                      <span key={idx} className="inline-block bg-surface-container-high px-2 py-1 rounded text-xs mr-1 mb-1">
                         {vest}
                       </span>
                     ))}
@@ -722,9 +722,9 @@ export default function ProfilePage() {
                 
                 {loadout.weapons.length > 0 && (
                   <div>
-                    <p className="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">Weapons:</p>
+                    <p className="text-xs font-semibold text-on-surface-variant mb-1">Weapons:</p>
                     {loadout.weapons.map((weapon, idx) => (
-                      <div key={idx} className="text-xs text-gray-700 dark:text-gray-300 mb-1">
+                      <div key={idx} className="text-xs text-on-surface mb-1">
                         • {weapon.weapon} ({weapon.ammo} ammo)
                       </div>
                     ))}
@@ -741,29 +741,29 @@ export default function ProfilePage() {
       {/* Loadout Modal */}
       {showLoadoutModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white dark:bg-gray-800 rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+          <div className="bg-surface-container-low rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             <div className="p-6">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">
+              <h2 className="text-2xl font-bold text-on-surface mb-4">
                 {editingLoadout ? 'Edit Loadout' : 'Create New Loadout'}
               </h2>
               
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-on-surface mb-1">
                     Loadout Name *
                   </label>
                   <input
                     type="text"
                     value={loadoutForm.name}
                     onChange={(e) => setLoadoutForm(prev => ({ ...prev, name: e.target.value }))}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
+                    className="w-full px-3 py-2 border border-outline-variant rounded-md bg-surface-container text-on-surface"
                     placeholder="e.g., Standard Patrol"
                   />
                 </div>
                 
                 {/* Vests Section */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-on-surface mb-1">
                     Vests
                   </label>
                   <div className="flex gap-2 mb-2">
@@ -772,7 +772,7 @@ export default function ProfilePage() {
                       value={newVest}
                       onChange={(e) => setNewVest(e.target.value)}
                       onKeyPress={(e) => e.key === 'Enter' && addVestToLoadout()}
-                      className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
+                      className="flex-1 px-3 py-2 border border-outline-variant rounded-md bg-surface-container text-on-surface"
                       placeholder="e.g., Vest Level 3"
                     />
                     <button
@@ -784,8 +784,8 @@ export default function ProfilePage() {
                   </div>
                   <div className="space-y-1">
                     {loadoutForm.vests.map((vest, idx) => (
-                      <div key={idx} className="flex items-center justify-between bg-gray-100 dark:bg-gray-700 px-3 py-2 rounded">
-                        <span className="text-sm text-gray-900 dark:text-gray-100">{vest}</span>
+                      <div key={idx} className="flex items-center justify-between bg-surface-container-high px-3 py-2 rounded">
+                        <span className="text-sm text-on-surface">{vest}</span>
                         <button
                           onClick={() => removeVestFromLoadout(idx)}
                           className="text-red-600 hover:text-red-700"
@@ -799,7 +799,7 @@ export default function ProfilePage() {
                 
                 {/* Weapons Section */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  <label className="block text-sm font-medium text-on-surface mb-1">
                     Weapons
                   </label>
                   <div className="flex gap-2 mb-2">
@@ -807,7 +807,7 @@ export default function ProfilePage() {
                       type="text"
                       value={newWeapon.weapon}
                       onChange={(e) => setNewWeapon(prev => ({ ...prev, weapon: e.target.value }))}
-                      className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
+                      className="flex-1 px-3 py-2 border border-outline-variant rounded-md bg-surface-container text-on-surface"
                       placeholder="Weapon name"
                     />
                     <input
@@ -815,7 +815,7 @@ export default function ProfilePage() {
                       value={newWeapon.ammo}
                       onChange={(e) => setNewWeapon(prev => ({ ...prev, ammo: e.target.value }))}
                       onKeyPress={(e) => e.key === 'Enter' && addWeaponToLoadout()}
-                      className="w-24 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100"
+                      className="w-24 px-3 py-2 border border-outline-variant rounded-md bg-surface-container text-on-surface"
                       placeholder="Ammo"
                     />
                     <button
@@ -827,8 +827,8 @@ export default function ProfilePage() {
                   </div>
                   <div className="space-y-1">
                     {loadoutForm.weapons.map((weapon, idx) => (
-                      <div key={idx} className="flex items-center justify-between bg-gray-100 dark:bg-gray-700 px-3 py-2 rounded">
-                        <span className="text-sm text-gray-900 dark:text-gray-100">
+                      <div key={idx} className="flex items-center justify-between bg-surface-container-high px-3 py-2 rounded">
+                        <span className="text-sm text-on-surface">
                           {weapon.weapon} ({weapon.ammo} ammo)
                         </span>
                         <button
@@ -846,7 +846,7 @@ export default function ProfilePage() {
               <div className="flex gap-2 mt-6">
                 <button
                   onClick={handleLoadoutSave}
-                  className="flex-1 btn bg-blue-600 text-white hover:bg-blue-700"
+                  className="flex-1 btn bg-primary text-on-primary hover:bg-primary-container"
                 >
                   {editingLoadout ? 'Update' : 'Create'}
                 </button>
@@ -855,7 +855,7 @@ export default function ProfilePage() {
                     setShowLoadoutModal(false)
                     resetLoadoutForm()
                   }}
-                  className="flex-1 btn bg-gray-500 text-white hover:bg-gray-600"
+                  className="flex-1 btn bg-outline text-white hover:bg-surface-container-highest"
                 >
                   Cancel
                 </button>
@@ -868,7 +868,7 @@ export default function ProfilePage() {
       {/* Achievements Modal */}
       {showAchievements && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white dark:bg-gray-800 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+          <div className="bg-surface-container-low rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
             <div className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-2xl font-bold text-yellow-600 dark:text-yellow-400 flex items-center gap-2">
@@ -876,7 +876,7 @@ export default function ProfilePage() {
                 </h2>
                 <button
                   onClick={() => setShowAchievements(false)}
-                  className="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+                  className="text-on-surface-variant hover:text-on-surface"
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -891,21 +891,21 @@ export default function ProfilePage() {
                     className={`p-4 rounded-lg border-2 ${
                       achievement.unlocked
                         ? 'bg-gradient-to-br from-yellow-50 to-yellow-100 dark:from-yellow-900/20 dark:to-yellow-800/20 border-yellow-400'
-                        : 'bg-gray-100 dark:bg-gray-800 border-gray-300 dark:border-gray-700 opacity-50'
+                        : 'bg-surface-container border-outline-variant opacity-50'
                     }`}
                   >
                     <div className="flex items-start gap-3">
                       <span className="text-4xl">{achievement.icon}</span>
                       <div className="flex-1">
-                        <h3 className="font-bold text-gray-900 dark:text-gray-100">{achievement.title}</h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{achievement.description}</p>
+                        <h3 className="font-bold text-on-surface">{achievement.title}</h3>
+                        <p className="text-sm text-on-surface-variant mt-1">{achievement.description}</p>
                         {achievement.unlocked && achievement.unlockedAt && (
                           <p className="text-xs text-yellow-600 dark:text-yellow-400 mt-2">
                             Unlocked: {new Date(achievement.unlockedAt).toLocaleDateString()}
                           </p>
                         )}
                         {!achievement.unlocked && (
-                          <p className="text-xs text-gray-500 dark:text-gray-500 mt-2">🔒 Locked</p>
+                          <p className="text-xs text-on-surface-variant mt-2">🔒 Locked</p>
                         )}
                       </div>
                     </div>
@@ -919,11 +919,11 @@ export default function ProfilePage() {
 
       {dutyLogs.length === 0 ? (
         <div className="card p-12 text-center">
-          <svg className="w-16 h-16 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-16 h-16 mx-auto mb-4 text-on-surface-variant" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
           </svg>
-          <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">No Duty Logs Yet</h3>
-          <p className="text-gray-600 dark:text-gray-400">
+          <h3 className="text-xl font-semibold text-on-surface mb-2">No Duty Logs Yet</h3>
+          <p className="text-on-surface-variant">
             Start a duty shift from the Reports page to see your logs here.
           </p>
         </div>
@@ -933,7 +933,7 @@ export default function ProfilePage() {
           <div className="space-y-4">
             {/* Today's Stats */}
             <div className="card p-6">
-              <h2 className="text-xl font-bold text-blue-600 dark:text-blue-400 mb-4 flex items-center gap-2">
+              <h2 className="text-xl font-bold text-primary mb-4 flex items-center gap-2">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -941,19 +941,19 @@ export default function ProfilePage() {
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 p-4 rounded-lg border border-green-200 dark:border-green-800">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Arrests Today</p>
+                  <p className="text-sm text-on-surface-variant mb-1">Arrests Today</p>
                   <p className="text-3xl font-bold text-green-600 dark:text-green-400">{stats.today.arrests}</p>
                 </div>
                 <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 dark:from-yellow-900/20 dark:to-yellow-800/20 p-4 rounded-lg border border-yellow-200 dark:border-yellow-800">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Fines Today</p>
+                  <p className="text-sm text-on-surface-variant mb-1">Fines Today</p>
                   <p className="text-3xl font-bold text-yellow-600 dark:text-yellow-400">{stats.today.fines}</p>
                 </div>
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 p-4 rounded-lg border border-blue-200 dark:border-blue-800">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Shifts Today</p>
-                  <p className="text-3xl font-bold text-blue-600 dark:text-blue-400">{stats.today.shifts}</p>
+                <div className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 p-4 rounded-lg border border-primary/30">
+                  <p className="text-sm text-on-surface-variant mb-1">Shifts Today</p>
+                  <p className="text-3xl font-bold text-primary">{stats.today.shifts}</p>
                 </div>
                 <div className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 p-4 rounded-lg border border-purple-200 dark:border-purple-800">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Hours Today</p>
+                  <p className="text-sm text-on-surface-variant mb-1">Hours Today</p>
                   <p className="text-3xl font-bold text-purple-600 dark:text-purple-400">{stats.today.hours.toFixed(1)}</p>
                 </div>
               </div>
@@ -969,19 +969,19 @@ export default function ProfilePage() {
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 p-4 rounded-lg border border-green-200 dark:border-green-800">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Arrests This Week</p>
+                  <p className="text-sm text-on-surface-variant mb-1">Arrests This Week</p>
                   <p className="text-3xl font-bold text-green-600 dark:text-green-400">{stats.week.arrests}</p>
                 </div>
                 <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 dark:from-yellow-900/20 dark:to-yellow-800/20 p-4 rounded-lg border border-yellow-200 dark:border-yellow-800">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Fines This Week</p>
+                  <p className="text-sm text-on-surface-variant mb-1">Fines This Week</p>
                   <p className="text-3xl font-bold text-yellow-600 dark:text-yellow-400">{stats.week.fines}</p>
                 </div>
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 p-4 rounded-lg border border-blue-200 dark:border-blue-800">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Shifts This Week</p>
-                  <p className="text-3xl font-bold text-blue-600 dark:text-blue-400">{stats.week.shifts}</p>
+                <div className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 p-4 rounded-lg border border-primary/30">
+                  <p className="text-sm text-on-surface-variant mb-1">Shifts This Week</p>
+                  <p className="text-3xl font-bold text-primary">{stats.week.shifts}</p>
                 </div>
                 <div className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 p-4 rounded-lg border border-purple-200 dark:border-purple-800">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Hours This Week</p>
+                  <p className="text-sm text-on-surface-variant mb-1">Hours This Week</p>
                   <p className="text-3xl font-bold text-purple-600 dark:text-purple-400">{stats.week.hours.toFixed(1)}</p>
                 </div>
               </div>
@@ -997,26 +997,26 @@ export default function ProfilePage() {
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
                 <div className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 p-4 rounded-lg border border-green-200 dark:border-green-800">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total Arrests</p>
+                  <p className="text-sm text-on-surface-variant mb-1">Total Arrests</p>
                   <p className="text-3xl font-bold text-green-600 dark:text-green-400">{lifetimeArrests}</p>
                 </div>
                 <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 dark:from-yellow-900/20 dark:to-yellow-800/20 p-4 rounded-lg border border-yellow-200 dark:border-yellow-800">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Lifetime Fines</p>
+                  <p className="text-sm text-on-surface-variant mb-1">Lifetime Fines</p>
                   <p className="text-2xl font-bold text-yellow-600 dark:text-yellow-400">
                     ${lifetimeFines.toLocaleString()}
                   </p>
-                  <p className="text-[10px] text-gray-500 mt-0.5">{lifetimeFinesCount} fines issued</p>
+                  <p className="text-[10px] text-on-surface-variant mt-0.5">{lifetimeFinesCount} fines issued</p>
                 </div>
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 p-4 rounded-lg border border-blue-200 dark:border-blue-800">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total Shifts</p>
-                  <p className="text-3xl font-bold text-blue-600 dark:text-blue-400">{dutyLogs.length}</p>
+                <div className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 p-4 rounded-lg border border-primary/30">
+                  <p className="text-sm text-on-surface-variant mb-1">Total Shifts</p>
+                  <p className="text-3xl font-bold text-primary">{dutyLogs.length}</p>
                 </div>
                 <div className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 p-4 rounded-lg border border-purple-200 dark:border-purple-800">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total Hours</p>
+                  <p className="text-sm text-on-surface-variant mb-1">Total Hours</p>
                   <p className="text-3xl font-bold text-purple-600 dark:text-purple-400">{stats.lifetime.hours.toFixed(1)}</p>
                 </div>
                 <div className="bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-900/20 dark:to-pink-800/20 p-4 rounded-lg border border-pink-200 dark:border-pink-800">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Avg Actions/Shift</p>
+                  <p className="text-sm text-on-surface-variant mb-1">Avg Actions/Shift</p>
                   <p className="text-3xl font-bold text-pink-600 dark:text-pink-400">
                     {dutyLogs.length > 0 ? ((lifetimeArrests + lifetimeFinesCount) / dutyLogs.length).toFixed(1) : '0'}
                   </p>
@@ -1106,7 +1106,7 @@ export default function ProfilePage() {
 
           {/* Shift History Header */}
           <div className="pt-6">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">Shift History</h2>
+            <h2 className="text-2xl font-bold text-on-surface mb-4">Shift History</h2>
             
             {/* Search and Filter */}
             <div className="card p-4 mb-4">
@@ -1146,7 +1146,7 @@ export default function ProfilePage() {
                 </div>
               </div>
               {filteredLogs.length !== dutyLogs.length && (
-                <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
+                <p className="text-sm text-on-surface-variant mt-2">
                   Showing {filteredLogs.length} of {dutyLogs.length} shifts
                 </p>
               )}
@@ -1158,19 +1158,19 @@ export default function ProfilePage() {
             <div key={log.id} className="card p-6">
               <div className="flex items-start justify-between mb-4">
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+                  <h3 className="text-lg font-semibold text-on-surface">
                     Shift #{log.id}
                   </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <p className="text-sm text-on-surface-variant">
                     Duration: {calculateDuration(log.onDutyTime, log.offDutyTime)}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <p className="text-sm text-on-surface-variant">
                     {formatDate(log.onDutyTime)}
                   </p>
                   {log.offDutyTime && (
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                    <p className="text-sm text-on-surface-variant">
                       to {formatDate(log.offDutyTime)}
                     </p>
                   )}
@@ -1180,37 +1180,37 @@ export default function ProfilePage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Performance Stats */}
                 <div>
-                  <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Performance</h4>
+                  <h4 className="text-sm font-semibold text-on-surface mb-2">Performance</h4>
                   <div className="space-y-2">
-                    <div className="flex justify-between items-center p-2 bg-gray-50 dark:bg-gray-700 rounded">
-                      <span className="text-sm text-gray-600 dark:text-gray-400">Total Arrests</span>
+                    <div className="flex justify-between items-center p-2 bg-surface-container-high rounded">
+                      <span className="text-sm text-on-surface-variant">Total Arrests</span>
                       <span className="font-bold text-green-600 dark:text-green-400">
                         {log.totalArrestsCount || log.arrests?.length || 0}
                       </span>
                     </div>
-                    <div className="flex justify-between items-center p-2 bg-gray-50 dark:bg-gray-700 rounded">
-                      <span className="text-sm text-gray-600 dark:text-gray-400">Total Fines</span>
+                    <div className="flex justify-between items-center p-2 bg-surface-container-high rounded">
+                      <span className="text-sm text-on-surface-variant">Total Fines</span>
                       <span className="font-bold text-yellow-600 dark:text-yellow-400">
                         ${(log.totalFinesAmount || 0).toLocaleString()} ({log.totalFinesCount || log.fines?.length || 0})
                       </span>
                     </div>
-                    <div className="flex justify-between items-center p-2 bg-gray-50 dark:bg-gray-700 rounded">
-                      <span className="text-sm text-gray-600 dark:text-gray-400">Events Attended</span>
-                      <span className="font-bold text-blue-600 dark:text-blue-400">{log.eventsAttended || 'N/A'}</span>
+                    <div className="flex justify-between items-center p-2 bg-surface-container-high rounded">
+                      <span className="text-sm text-on-surface-variant">Events Attended</span>
+                      <span className="font-bold text-primary">{log.eventsAttended || 'N/A'}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Equipment */}
                 <div>
-                  <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Equipment</h4>
+                  <h4 className="text-sm font-semibold text-on-surface mb-2">Equipment</h4>
                   <div className="space-y-2">
-                    <div className="p-2 bg-gray-50 dark:bg-gray-700 rounded">
-                      <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">Weapons Taken</p>
-                      <ul className="text-sm text-gray-900 dark:text-gray-100 space-y-1">
+                    <div className="p-2 bg-surface-container-high rounded">
+                      <p className="text-xs text-on-surface-variant mb-1">Weapons Taken</p>
+                      <ul className="text-sm text-on-surface space-y-1">
                         {(log.weaponsTaken || []).map((weapon, idx) => (
                           <li key={idx} className="flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 bg-blue-500 rounded-full"></span>
+                            <span className="w-1.5 h-1.5 bg-primary rounded-full"></span>
                             {weapon}
                           </li>
                         ))}
@@ -1219,9 +1219,9 @@ export default function ProfilePage() {
                     
                     {/* Weapon Status with colors */}
                     {log.weaponStatus && log.weaponStatus.length > 0 && (
-                      <div className="p-2 bg-gray-50 dark:bg-gray-700 rounded">
-                        <p className="text-xs text-gray-600 dark:text-gray-400 mb-1">Weapon Status</p>
-                        <ul className="text-sm text-gray-900 dark:text-gray-100 space-y-1">
+                      <div className="p-2 bg-surface-container-high rounded">
+                        <p className="text-xs text-on-surface-variant mb-1">Weapon Status</p>
+                        <ul className="text-sm text-on-surface space-y-1">
                           {log.weaponStatus.map((weapon, idx) => (
                             <li key={idx} className="flex items-center gap-2">
                               {weapon.status === 'returned' && <span className="text-green-500">✅</span>}
@@ -1247,24 +1247,24 @@ export default function ProfilePage() {
 
               {/* Arrest Records */}
               {log.arrests && log.arrests.length > 0 && (
-                <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-                  <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Arrests ({log.arrests.length})</h4>
+                <div className="mt-4 pt-4 border-t border-outline-variant">
+                  <h4 className="text-sm font-semibold text-on-surface mb-3">Arrests ({log.arrests.length})</h4>
                   <div className="space-y-3">
                     {log.arrests.map((arrest) => (
-                      <div key={arrest.id} className="bg-gray-50 dark:bg-gray-700 p-3 rounded-lg">
+                      <div key={arrest.id} className="bg-surface-container-high p-3 rounded-lg">
                         <div className="flex items-start justify-between mb-2">
                           <div>
                             {arrest.suspectName && (
-                              <p className="font-semibold text-gray-900 dark:text-gray-100">{arrest.suspectName}</p>
+                              <p className="font-semibold text-on-surface">{arrest.suspectName}</p>
                             )}
                             {arrest.passportNumber && (
-                              <p className="text-xs text-blue-600 dark:text-blue-400 font-medium">Passport: {arrest.passportNumber}</p>
+                              <p className="text-xs text-primary font-medium">Passport: {arrest.passportNumber}</p>
                             )}
-                            <p className="text-xs text-gray-500 dark:text-gray-400">{formatDate(arrest.timestamp)}</p>
+                            <p className="text-xs text-on-surface-variant">{formatDate(arrest.timestamp)}</p>
                           </div>
                           <span className="text-sm font-bold text-amber-500">${arrest.totalFineAmount?.toLocaleString() || 0}</span>
                         </div>
-                        <div className="text-sm text-gray-600 dark:text-gray-400">
+                        <div className="text-sm text-on-surface-variant">
                           <p className="font-medium mb-1">Charges:</p>
                           <ul className="space-y-1 text-xs">
                             {arrest.charges.map((charge, idx) => (
@@ -1280,16 +1280,16 @@ export default function ProfilePage() {
 
               {/* Fine Records */}
               {log.fines && log.fines.length > 0 && (
-                <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-                  <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Fines Issued ({log.fines.length})</h4>
+                <div className="mt-4 pt-4 border-t border-outline-variant">
+                  <h4 className="text-sm font-semibold text-on-surface mb-3">Fines Issued ({log.fines.length})</h4>
                   <div className="space-y-2">
                     {log.fines.map((fine) => (
-                      <div key={fine.id} className="bg-gray-50 dark:bg-gray-700 p-3 rounded-lg flex items-center justify-between text-xs font-mono">
+                      <div key={fine.id} className="bg-surface-container-high p-3 rounded-lg flex items-center justify-between text-xs font-mono">
                         <div>
                           <span className="font-bold text-primary mr-2">§ {fine.provisionCode}</span>
-                          <span className="text-gray-900 dark:text-gray-100">{fine.provisionTitle}</span>
+                          <span className="text-on-surface">{fine.provisionTitle}</span>
                           {(fine.passportNumber || fine.suspectName) && (
-                            <div className="text-gray-500 text-[11px] mt-0.5">
+                            <div className="text-on-surface-variant text-[11px] mt-0.5">
                               {fine.passportNumber && <span>Passport: {fine.passportNumber} </span>}
                               {fine.suspectName && <span>({fine.suspectName})</span>}
                             </div>
@@ -1306,13 +1306,13 @@ export default function ProfilePage() {
 
               {/* Event Counters */}
               {log.eventCounters && log.eventCounters.length > 0 && (
-                <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-                  <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Event Counters</h4>
+                <div className="mt-4 pt-4 border-t border-outline-variant">
+                  <h4 className="text-sm font-semibold text-on-surface mb-3">Event Counters</h4>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                     {log.eventCounters.map((event) => (
-                      <div key={event.name} className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 p-3 rounded-lg border border-blue-200 dark:border-blue-800">
-                        <p className="text-xs text-gray-600 dark:text-gray-400">{event.name}</p>
-                        <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{event.count}</p>
+                      <div key={event.name} className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 p-3 rounded-lg border border-primary/30">
+                        <p className="text-xs text-on-surface-variant">{event.name}</p>
+                        <p className="text-2xl font-bold text-primary">{event.count}</p>
                       </div>
                     ))}
                   </div>

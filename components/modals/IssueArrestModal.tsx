@@ -364,7 +364,7 @@ export default function IssueArrestModal({
             </div>
             <div>
               <div className="text-[10px] uppercase text-on-surface-variant">Total Sentence</div>
-              <div className="font-bold text-blue-400 mt-0.5">
+              <div className="font-bold text-primary mt-0.5">
                 {totals.totalSentenceMonths > 0 ? `${totals.totalSentenceMonths}m` : '-'}
               </div>
             </div>

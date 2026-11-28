@@ -124,26 +124,25 @@ export default function Sidebar({ mobileOpen, setMobileOpen }: SidebarProps) {
       )}
 
       <nav
-        className={`fixed lg:static top-0 left-0 h-full z-40 bg-surface-container-lowest border-r border-outline-variant flex flex-col transition-all duration-200 ease-in-out ${
+        className={`fixed lg:static top-0 left-0 h-full z-40 bg-surface-container-lowest/80 backdrop-blur-xl border-r border-outline-variant/70 flex flex-col transition-all duration-200 ease-in-out ${
           isCollapsed ? 'w-16' : 'w-64'
         } ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
         {/* Brand / Header */}
-        <div className="h-16 px-4 border-b border-outline-variant flex items-center justify-between bg-background">
+        <div className="h-16 px-4 border-b border-outline-variant/70 flex items-center justify-between">
           {!isCollapsed && (
-            <Link href="/" className="flex flex-col truncate">
-              <span className="font-headline-md text-base font-bold text-primary tracking-tight">
-                LEO-GRP
-              </span>
-              <span className="font-mono text-[9px] uppercase tracking-widest text-on-surface-variant">
-                OPERATIONS CENTER
+            <Link href="/" className="flex items-center gap-2.5 truncate">
+              <img src="/icon.svg" alt="" className="w-8 h-8 rounded-lg shadow-glow" />
+              <span className="flex flex-col leading-tight truncate">
+                <span className="text-[15px] font-semibold text-on-surface tracking-tight">LEO Toolkit</span>
+                <span className="text-[10px] uppercase tracking-[0.14em] text-on-surface-variant">Operations Center</span>
               </span>
             </Link>
           )}
 
           {isCollapsed && (
-            <Link href="/" className="mx-auto font-bold text-primary text-base">
-              LG
+            <Link href="/" className="mx-auto" aria-label="LEO Toolkit">
+              <img src="/icon.svg" alt="" className="w-8 h-8 rounded-lg" />
             </Link>
           )}
 
@@ -168,13 +167,13 @@ export default function Sidebar({ mobileOpen, setMobileOpen }: SidebarProps) {
           <div>
             {!isCollapsed && (
               <div className="px-4 mb-2">
-                <span className="font-mono text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">
+                <span className="section-title">
                   {t('nav.navigation')}
                 </span>
               </div>
             )}
 
-            <ul className="flex flex-col space-y-1">
+            <ul className="flex flex-col gap-0.5 px-2">
               {navItems.map((item) => {
                 const isActive = pathname === item.href
                 return (
@@ -182,9 +181,9 @@ export default function Sidebar({ mobileOpen, setMobileOpen }: SidebarProps) {
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex items-center gap-3 px-4 py-2.5 transition-colors relative ${
+                      className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors relative ${
                         isActive
-                          ? 'bg-surface-container-high text-primary border-r-2 border-primary font-medium'
+                          ? 'bg-primary/10 text-primary font-medium ring-1 ring-inset ring-primary/20'
                           : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
                       } ${isCollapsed ? 'justify-center px-0' : ''}`}
                       title={item.name}

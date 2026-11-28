@@ -1,5 +1,9 @@
 import type { Config } from 'tailwindcss'
 
+// Colors come from CSS variables (app/globals.css) so dark/light mode and the accent picker
+// change every token at once. Values are "R G B" triplets so opacity modifiers (bg-primary/10) work.
+const v = (name: string) => `rgb(var(--c-${name}) / <alpha-value>)`
+
 const config: Config = {
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -10,69 +14,78 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: '#131315',
+        background: v('background'),
         surface: {
-          DEFAULT: '#131315',
-          dim: '#131315',
-          bright: '#39393b',
-          variant: '#353437',
-          'container-lowest': '#0e0e10',
-          'container-low': '#1c1b1d',
-          container: '#201f22',
-          'container-high': '#2a2a2c',
-          'container-highest': '#353437',
+          DEFAULT: v('background'),
+          dim: v('surface-dim'),
+          bright: v('surface-bright'),
+          variant: v('surface-highest'),
+          'container-lowest': v('surface-lowest'),
+          'container-low': v('surface-low'),
+          container: v('surface'),
+          'container-high': v('surface-high'),
+          'container-highest': v('surface-highest'),
         },
         'on-surface': {
-          DEFAULT: '#e5e1e4',
-          variant: '#c2c6d6',
+          DEFAULT: v('on-surface'),
+          variant: v('on-surface-variant'),
         },
-        'outline-variant': '#424754',
+        'outline-variant': v('outline-variant'),
         outline: {
-          DEFAULT: '#8c909f',
-          variant: '#424754',
+          DEFAULT: v('outline'),
+          variant: v('outline-variant'),
         },
         primary: {
-          DEFAULT: '#adc6ff',
-          container: '#4d8eff',
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
+          DEFAULT: v('primary'),
+          container: v('primary-strong'),
         },
         'on-primary': {
-          DEFAULT: '#002e6a',
-          container: '#00285d',
+          DEFAULT: v('on-primary'),
+          container: v('on-primary'),
         },
         secondary: {
-          DEFAULT: '#4edea3',
-          container: '#00a572',
+          DEFAULT: v('success'),
+          container: v('success-strong'),
         },
         'on-secondary': {
-          DEFAULT: '#003824',
-          container: '#00311f',
+          DEFAULT: v('on-success'),
+          container: v('on-success'),
         },
         tertiary: {
-          DEFAULT: '#ffb786',
-          container: '#df7412',
+          DEFAULT: v('warning'),
+          container: v('warning-strong'),
         },
         'on-tertiary': {
-          DEFAULT: '#502400',
-          container: '#461f00',
+          DEFAULT: v('on-warning'),
+          container: v('on-warning'),
         },
         error: {
-          DEFAULT: '#ffb4ab',
-          container: '#93000a',
+          DEFAULT: v('danger'),
+          container: v('danger-strong'),
         },
       },
       fontFamily: {
-        sans: ['Geist', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Menlo', 'Consolas', 'monospace'],
+        sans: ['var(--font-sans)', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'JetBrains Mono', 'Menlo', 'Consolas', 'monospace'],
+      },
+      borderRadius: {
+        DEFAULT: '0.5rem',
+        md: '0.625rem',
+        lg: '0.75rem',
+        xl: '1rem',
+      },
+      boxShadow: {
+        card: '0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 12px 32px -16px rgb(0 0 0 / 0.55)',
+        pop: '0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 24px 64px -24px rgb(0 0 0 / 0.7)',
+        glow: '0 0 0 1px rgb(var(--c-primary) / 0.35), 0 0 24px -4px rgb(var(--c-primary) / 0.45)',
+      },
+      keyframes: {
+        fadeIn: { from: { opacity: '0' }, to: { opacity: '1' } },
+        rise: { from: { opacity: '0', transform: 'translateY(6px) scale(0.99)' }, to: { opacity: '1', transform: 'none' } },
+      },
+      animation: {
+        fadeIn: 'fadeIn 160ms ease-out',
+        rise: 'rise 200ms cubic-bezier(0.2, 0.8, 0.2, 1)',
       },
     },
   },
