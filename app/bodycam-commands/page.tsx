@@ -125,7 +125,7 @@ export default function BodycamCommandsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-bold text-primary">{t('bodycam.title', { org: currentOrganization })}</h1>
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">{t('bodycam.title', { org: currentOrganization })}</h1>
             <span className="px-2 py-0.5 bg-primary/20 text-primary border border-primary/40 font-mono text-xs font-bold rounded">
               {t('bodycam.active', { org: currentOrganization })}
             </span>

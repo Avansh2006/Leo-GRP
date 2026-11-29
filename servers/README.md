@@ -26,6 +26,27 @@ Command text, labels, category names and palette titles can use:
 | Placeholder | Filled with |
 |---|---|
 | `{dept}` | The officer's active department id, e.g. `LSPD` |
+| `{officer}`, `{badge}`, `{callsign}` | From the officer's profile |
+| `{time}`, `{date}` | Current server time / date (the officer's server clock) |
+| any other `{word}`, e.g. `{suspect}`, `{plate}`, `{location}` | Asked once per case when first copied, then reused (Case button in the header) |
+
+## Charge groups (`presets.json` → `chargeTemplates`)
+
+A group lists every rule break that commonly applies to a situation; officers untick what doesn't.
+`{ "id", "name", "icon", "description", "chargeCodes": ["P.C. 2.10.6", …] }`. Codes must exist in the
+pack's `laws.json` (`npm run check-packs` fails otherwise). Officers can add their own, edit any group
+and hide defaults in the app.
+
+## Runbooks (`presets.json` → `runbooks`, optional)
+
+Step-by-step scripts. Each step is one of:
+
+| Step | Shape |
+|---|---|
+| Command (copied when reached) | `{ "type": "command", "text": "/me … {plate}", "note"? }` |
+| Checklist item | `{ "type": "check", "text": "Suspect detained" }` |
+| Charge group (opens the untick checklist) | `{ "type": "charges", "groupId": "store_robbery", "note"? }` |
+| Action | `{ "type": "action", "action": "arrestScript" \| "arrestRecord" \| "openArrestCenter", "note"? }` |
 
 ## Commands
 

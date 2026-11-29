@@ -285,7 +285,7 @@ export default function RunbooksPage() {
     <div className="max-w-6xl mx-auto space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-on-surface">{t('runbook.title')}</h1>
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">{t('runbook.title')}</h1>
           <p className="text-sm text-on-surface-variant mt-1">{t('runbook.subtitle')}</p>
         </div>
         <div className="flex items-center gap-3">

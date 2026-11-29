@@ -275,7 +275,7 @@ export default function ProfilePage() {
     <div className="max-w-6xl mx-auto">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="text-4xl font-bold text-primary mb-2">Officer Profile</h1>
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface mb-1">Officer Profile</h1>
           <p className="text-on-surface-variant">
             Manage your profile, loadouts, and view performance statistics.
           </p>
@@ -308,7 +308,7 @@ export default function ProfilePage() {
       </div>
 
       {/* User Profile Card */}
-      <div className="card mb-6 border border-outline-variant bg-surface-container-low">
+      <div className="card mb-6 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl">👤</span>
@@ -432,7 +432,7 @@ export default function ProfilePage() {
       )}
 
       {/* Operational & Privacy Preferences Card */}
-      <div className="card mb-6 border border-outline-variant bg-surface-container-low">
+      <div className="card mb-6 p-5">
         <div className="flex items-center gap-2 mb-4">
           <span className="text-xl">⚙️</span>
           <div>
@@ -576,7 +576,7 @@ export default function ProfilePage() {
       </div>
 
       {/* Discord reports */}
-      <div className="card mb-6 border border-outline-variant bg-surface-container-low">
+      <div className="card mb-6 p-5">
         <h2 className="text-lg font-bold text-on-surface mb-3 flex items-center gap-2 font-mono">
           <span>💬</span> {t('discord.title')}
         </h2>
@@ -585,7 +585,7 @@ export default function ProfilePage() {
 
       {/* Legislation AI & Local Engine Card */}
       {assistantEnabled && (
-      <div className="card mb-6 border border-outline-variant bg-surface-container-low">
+      <div className="card mb-6 p-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
             <div className="flex items-center gap-2">
               <span className="text-xl">⚖️</span>
@@ -666,7 +666,7 @@ export default function ProfilePage() {
       )}
 
       {/* Loadouts Card */}
-      <div className="card mb-6">
+      <div className="card mb-6 p-5">
         <div className="flex items-start justify-between mb-4">
           <h2 className="text-2xl font-bold text-on-surface">🔫 Custom Loadouts</h2>
           <button

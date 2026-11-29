@@ -145,7 +145,7 @@ export default function ServerClockChip() {
         title={t('clock.chipHint')}
         className="hidden md:flex items-center gap-2 h-9 px-3 rounded-lg border border-outline-variant bg-surface-container-low/80 hover:bg-surface-container transition-colors"
       >
-        <span className="text-[10px] uppercase tracking-wider text-on-surface-variant">{t('clock.server')}</span>
+        <span className="hidden xl:inline text-[10px] uppercase tracking-wider text-on-surface-variant">{t('clock.server')}</span>
         <span className="font-mono text-sm font-semibold text-on-surface tabular-nums">
           {clock.ready ? `${clock.time}:${clock.seconds}` : '--:--:--'}
         </span>

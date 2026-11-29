@@ -106,7 +106,7 @@ export default function Header({ onToggleMobileSidebar }: HeaderProps) {
       </div>
 
       {/* Right side: Duty timer + Notifications + Theme + Profile + Utility Panel toggle */}
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="flex items-center gap-1.5 xl:gap-2.5 min-w-0">
         {/* Always-on-top mini panel for playing in Windowed Borderless */}
         <PopOutButton />
 

@@ -393,7 +393,7 @@ export default function ReportsPage() {
       {/* Shift / Duty Report Generator (FIRST / AT THE TOP) */}
       <div>
         <div className="mb-6">
-          <h1 className="text-4xl font-bold text-primary mb-2">{t('reports.shiftTitle')}</h1>
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface mb-1">{t('reports.shiftTitle')}</h1>
           <p className="text-on-surface-variant">{t('reports.shiftHint')}</p>
         </div>
 
@@ -722,7 +722,7 @@ export default function ReportsPage() {
       {/* Evidence Generator (BELOW DUTY REPORT) */}
       <div>
         <div className="mb-6">
-          <h1 className="text-4xl font-bold text-primary mb-2">{t('reports.evidenceTitle')}</h1>
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface mb-1">{t('reports.evidenceTitle')}</h1>
           <p className="text-on-surface-variant">{t('reports.evidenceHint')}</p>
           <p className="text-xs text-on-surface-variant mt-1">{t('reports.currentTime', { time: clock })}</p>
         </div>

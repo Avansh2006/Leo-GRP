@@ -260,7 +260,7 @@ function PatrolmanGuideContent() {
               Penal Codes of San Andreas
             </span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold text-on-surface flex items-center gap-2">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface flex items-center gap-2">
             <span>⚖️</span> {t('guide.title')}
           </h1>
           <p className="text-xs sm:text-sm text-on-surface-variant mt-0.5 font-sans">
