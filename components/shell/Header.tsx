@@ -9,6 +9,7 @@ import { useUserProfile } from '@/contexts/UserProfileContext'
 import { useProductivity } from '@/contexts/ProductivityContext'
 import DutyHeaderStatus from './DutyHeaderStatus'
 import { useT } from '@/i18n/I18nProvider'
+import ServerClockChip from '@/components/ServerClock'
 
 interface HeaderProps {
   onToggleMobileSidebar: () => void
@@ -102,6 +103,9 @@ export default function Header({ onToggleMobileSidebar }: HeaderProps) {
 
       {/* Right side: Duty timer + Notifications + Theme + Profile + Utility Panel toggle */}
       <div className="flex items-center gap-2 sm:gap-3">
+        {/* Server clock (used for every report time) */}
+        <ServerClockChip />
+
         {/* Duty Status Indicator (Isolated component) */}
         <DutyHeaderStatus />
 

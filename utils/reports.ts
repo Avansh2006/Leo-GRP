@@ -5,21 +5,25 @@
 import { getActivePack } from '@/servers'
 import type { ReportsFile } from '@/servers'
 import { renderTemplate, formatMoney, TemplateData } from './templates'
+import { getServerClockConfig } from './serverClockSettings'
 
 export type ReportName = keyof ReportsFile['templates']
 
 export function getReportRules() {
   const rules = getActivePack().server.rules
+  // The officer's server clock setting wins over the pack default
+  const clock = getServerClockConfig()
   return {
-    timeZone: rules.timeZone || 'UTC',
+    timeZone: clock.timeZone,
+    shiftMs: clock.shiftMs,
     locale: rules.locale || 'en-GB',
     currencySymbol: rules.currencySymbol || '$',
   }
 }
 
 export function renderReport(name: ReportName, data: TemplateData): string {
-  const { timeZone, locale } = getReportRules()
-  return renderTemplate(getActivePack().reports.templates[name], data, { timeZone, locale })
+  const { timeZone, locale, shiftMs } = getReportRules()
+  return renderTemplate(getActivePack().reports.templates[name], data, { timeZone, locale, shiftMs })
 }
 
 /** Money in the active server's currency, e.g. "$12,500". */

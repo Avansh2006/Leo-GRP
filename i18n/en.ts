@@ -271,6 +271,22 @@ export const en = {
   'discord.posted': 'Posted to Discord',
   'discord.postedMany': 'Posted to Discord ({n} messages)',
   'discord.postFailed': 'Could not post to Discord',
+  'clock.server': "Server",
+  'clock.chipHint': "Server time used in every report. Click to set it.",
+  'clock.notSet': "Not set yet",
+  'clock.title': "Server time",
+  'clock.hint': "Set it once; every report and the evidence form use this time.",
+  'clock.byZone': "Pick time zone",
+  'clock.byTime': "Match server clock",
+  'clock.zoneLabel': "Time zone",
+  'clock.zoneInvalid': "Unknown time zone. Try e.g. Europe/Berlin or UTC.",
+  'clock.timeLabel': "Time shown on the server right now",
+  'clock.offsetPreview': "Server clock will run at {offset}",
+  'clock.useDefault': "Use server default ({zone})",
+  'clock.saved': "Server time saved",
+  'clock.reset': "Using the server's default time zone",
+  'clock.now': "Now",
+  'clock.nowHint': "Fill in the current server date and time",
 } as const
 
 export type MessageKey = keyof typeof en

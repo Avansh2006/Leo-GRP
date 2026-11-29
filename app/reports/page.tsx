@@ -8,6 +8,7 @@ import { useProductivity } from '@/contexts/ProductivityContext'
 import { loadAllLawData, LawEntry } from '@/utils/htmlParser'
 import { useServerPack } from '@/servers'
 import { renderReport } from '@/utils/reports'
+import { useServerClock } from '@/components/ServerClock'
 import { DiscordPostButton } from '@/components/DiscordPost'
 import { ShiftRecord } from '@/utils/db'
 import ShiftSummaryModal from '@/components/modals/ShiftSummaryModal'
@@ -87,6 +88,22 @@ export default function ReportsPage() {
 
   const [eventsAttended, setEventsAttended] = useState('')
   const [lastDutyReport, setLastDutyReport] = useState('')
+  // Evidence date/time default to the server clock (officer can still change them)
+  const serverClock = useServerClock()
+  const fillServerNow = () => {
+    if (!serverClock.ready) return
+    setDate(serverClock.date)
+    setTime(serverClock.time)
+  }
+  const [evidenceTimeTouched, setEvidenceTimeTouched] = useState(false)
+  // Fill on load and whenever the server clock setting changes, until the officer edits the fields
+  const clockKey = serverClock.ready ? serverClock.label : ''
+  useEffect(() => {
+    if (serverClock.ready && !evidenceTimeTouched) {
+      setDate(serverClock.date)
+      setTime(serverClock.time)
+    }
+  }, [clockKey]) // eslint-disable-line react-hooks/exhaustive-deps
   // Live clock, rendered only in the browser (a server-rendered time never matches the client's)
   const [clock, setClock] = useState('')
   useEffect(() => {
@@ -714,11 +731,16 @@ export default function ReportsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-on-surface mb-2">Date *</label>
-              <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="input w-full" />
+              <input type="date" value={date} onChange={(e) => { setEvidenceTimeTouched(true); setDate(e.target.value) }} className="input w-full" />
             </div>
             <div>
               <label className="block text-sm font-medium text-on-surface mb-2">Time *</label>
-              <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className="input w-full" />
+              <div className="flex gap-2">
+                <input type="time" value={time} onChange={(e) => { setEvidenceTimeTouched(true); setTime(e.target.value) }} className="input w-full" />
+                <button type="button" onClick={fillServerNow} className="btn btn-secondary h-9 px-3 text-xs whitespace-nowrap" title={t('clock.nowHint')}>
+                  {t('clock.now')}
+                </button>
+              </div>
             </div>
           </div>
 
