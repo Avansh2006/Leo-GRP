@@ -323,6 +323,23 @@ export const en = {
   'groups.undoEdit': "Undo edit",
   'groups.hidden': "Hidden defaults",
   'groups.restore': "Restore",
+  'case.button': "Case",
+  'case.buttonHint': "Details of the current incident used to fill in commands",
+  'case.title': "Current case",
+  'case.hint': "Used to fill {placeholders} in commands, sequences and runbooks. Clear it when the incident is over.",
+  'case.addField': "Add a field (e.g. witness)",
+  'case.clear': "Clear case",
+  'case.cleared': "Case cleared",
+  'case.promptTitle': "Fill in case details",
+  'case.promptHint': "Asked once; reused for the rest of this incident.",
+  'case.useValues': "Use and copy",
+  'case.field.suspect': "Suspect name",
+  'case.field.plate': "License plate",
+  'case.field.vehicle': "Vehicle",
+  'case.field.location': "Location",
+  'case.field.passport': "Passport / ID",
+  'case.field.weapon': "Weapon",
+  'case.field.item': "Item",
 } as const
 
 export type MessageKey = keyof typeof en

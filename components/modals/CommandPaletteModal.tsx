@@ -10,6 +10,7 @@ import { useToast } from '@/components/ToastProvider'
 import { loadAllLawData, LawEntry } from '@/utils/htmlParser'
 import { useServerPack, useFeature, resolvePaletteCommands, resolveCommandCategories } from '@/servers'
 import { useSequence } from '@/contexts/SequenceContext'
+import { useCase } from '@/contexts/CaseContext'
 
 interface PaletteItem {
   id: string
@@ -86,6 +87,7 @@ export default function CommandPaletteModal() {
 
   // Commands flagged for the palette in the active server pack, filled in for the current organization
   const pack = useServerPack()
+  const { copyFilled } = useCase()
   const assistantEnabled = useFeature('legalAssistant')
   const appCommands: PaletteItem[] = useMemo(() => {
     const org = currentOrganization || pack.server.defaultDepartment
@@ -99,19 +101,20 @@ export default function CommandPaletteModal() {
         category: 'Commands' as const,
         icon: meta.icon,
         keywords: [...(meta.keywords ?? []), org.toLowerCase()],
-        action: () => {
-          navigator.clipboard.writeText(text)
+        action: async () => {
+          const filled = await copyFilled(text)
+          if (filled === null) return
           recordRecentItem({
             type: 'command',
             targetId: text,
             title: meta.title,
-            subtitle: text,
+            subtitle: filled,
           })
           showToast(`Command copied: ${meta.toast ?? meta.title}`, 'success')
         },
       }
     })
-  }, [pack, currentOrganization, recordRecentItem, showToast])
+  }, [pack, currentOrganization, recordRecentItem, showToast, copyFilled])
 
   // Pages
   const pageItems: PaletteItem[] = useMemo(

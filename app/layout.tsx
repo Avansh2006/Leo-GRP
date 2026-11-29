@@ -11,6 +11,7 @@ import { UserProfileProvider } from '@/contexts/UserProfileContext'
 import { ProductivityProvider } from '@/contexts/ProductivityContext'
 import AppShell from '@/components/shell/AppShell'
 import { SequenceProvider } from '@/contexts/SequenceContext'
+import { CaseProvider } from '@/contexts/CaseContext'
 import { SERVER_COOKIE, DEFAULT_SERVER_ID, SERVER_PACKS } from '@/servers/registry'
 import { I18nProvider } from '@/i18n/I18nProvider'
 import { LANG_COOKIE, DEFAULT_LANG, isLang } from '@/i18n/languages'
@@ -57,11 +58,13 @@ export default function RootLayout({
                 <DutyProvider>
                   <ProductivityProvider>
                     <ToastProvider>
-                      <SequenceProvider>
-                        <AppShell>
-                          {children}
-                        </AppShell>
-                      </SequenceProvider>
+                      <CaseProvider>
+                        <SequenceProvider>
+                          <AppShell>
+                            {children}
+                          </AppShell>
+                        </SequenceProvider>
+                      </CaseProvider>
                     </ToastProvider>
                   </ProductivityProvider>
                 </DutyProvider>

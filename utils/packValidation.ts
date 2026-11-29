@@ -85,8 +85,10 @@ export function validatePackParts(p: PackParts, opts: { expectedId?: string } = 
       if (ids.has(c?.id)) errors.push(`commands.json: duplicate command id "${c.id}"`)
       ids.add(c?.id)
       const text = `${c?.text || ''} ${c?.label || ''} ${c?.palette?.title || ''}`
-      const unknown = Array.from(text.matchAll(/\{(\w+)\}/g)).map((m) => m[1]).filter((k) => k !== 'dept')
-      if (unknown.length) warnings.push(`commands.json ${c.id}: unknown placeholder(s) ${unknown.map((u) => `{${u}}`).join(', ')} (only {dept} is filled in)`)
+      // {dept}, {officer}, {time}… are automatic; any other {word} is asked for once per case.
+      // Only flag placeholders that can never work (start with a digit or contain spaces).
+      const bad = Array.from(text.matchAll(/{([^}]*)}/g)).map((m) => m[1]).filter((k) => !/^[a-zA-Z][a-zA-Z0-9_]{0,30}$/.test(k))
+      if (bad.length) warnings.push(`commands.json ${c.id}: invalid placeholder(s) ${bad.map((u) => `{${u}}`).join(', ')} (use letters, numbers and _ only)`)
     }
     if (!Array.isArray(commands.categories)) errors.push('commands.json: "categories" must be an array')
     if (!Array.isArray(commands.radio)) errors.push('commands.json: "radio" must be an array')
