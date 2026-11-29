@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useUserProfile } from '@/contexts/UserProfileContext'
 import { useDuty } from '@/contexts/DutyContext'
 import { useProductivity } from '@/contexts/ProductivityContext'
+import BorderlessTip from '@/components/BorderlessTip'
 
 export default function Home() {
   const { profile } = useUserProfile()
@@ -133,6 +134,9 @@ export default function Home() {
         {/* Tactical subtle accent in corner */}
         <div className="absolute top-0 right-0 h-full w-1/3 bg-gradient-to-l from-surface-variant/40 to-transparent pointer-events-none" />
       </section>
+
+      {/* Alt-tab tip (dismissible) */}
+      <BorderlessTip />
 
       {/* Duty & Performance Status Strip */}
       <section className="grid grid-cols-2 md:grid-cols-4 gap-3">

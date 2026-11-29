@@ -388,6 +388,19 @@ export const en = {
   'runbook.checkPlaceholder': "Something to check or do",
   'runbook.note': "Note",
   'runbook.notePlaceholder': "Optional note shown under the step",
+  'pip.button': "Pop out",
+  'pip.buttonHint': "Open a small always-on-top panel to use over the game (Windowed Borderless)",
+  'pip.title': "LEO Toolkit · mini panel",
+  'pip.next': "Next & copy",
+  'pip.copied': "Copied",
+  'pip.copiedNext': "Next step copied",
+  'pip.startRunbook': "Start a runbook",
+  'pip.caseNote': "Starts as a new case; you'll be asked for details like the plate once.",
+  'pip.pinned': "Pinned commands",
+  'pip.footer': "Click here, then T and Ctrl+V in game. N = next.",
+  'tip.borderlessTitle': "Stop the 5-second alt-tab freeze",
+  'tip.borderlessBody': "In GTA V go to Settings → Graphics → Screen Type and choose Windowed Borderless. It looks the same as fullscreen, but switching to this app is instant. Then use Pop out (top bar) to keep a small panel on top of the game.",
+  'tip.dismiss': "Got it",
 } as const
 
 export type MessageKey = keyof typeof en

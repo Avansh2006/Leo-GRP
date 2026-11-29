@@ -46,6 +46,12 @@ export function listChargeGroups(): ChargeGroup[] {
   return [...fromDefaults, ...own]
 }
 
+/** Display name like "🏪 Store Robbery" for a group id (falls back to the id). */
+export function chargeGroupLabel(id: string): string {
+  const g = listChargeGroups().find((x) => x.id === id)
+  return g ? `${g.icon || ''} ${g.name}`.trim() : id
+}
+
 export function listHiddenDefaults(): ChargeTemplate[] {
   const hidden = hiddenIds()
   return getActivePack().presets.chargeTemplates.filter((d) => hidden.has(d.id))

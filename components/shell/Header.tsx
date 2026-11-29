@@ -11,6 +11,7 @@ import DutyHeaderStatus from './DutyHeaderStatus'
 import { useT } from '@/i18n/I18nProvider'
 import ServerClockChip from '@/components/ServerClock'
 import CaseButton from '@/components/CaseButton'
+import PopOutButton from '@/components/PopOutPanel'
 
 interface HeaderProps {
   onToggleMobileSidebar: () => void
@@ -106,6 +107,9 @@ export default function Header({ onToggleMobileSidebar }: HeaderProps) {
 
       {/* Right side: Duty timer + Notifications + Theme + Profile + Utility Panel toggle */}
       <div className="flex items-center gap-2 sm:gap-3">
+        {/* Always-on-top mini panel for playing in Windowed Borderless */}
+        <PopOutButton />
+
         {/* Current case values ({suspect}, {plate}…) */}
         <CaseButton />
 

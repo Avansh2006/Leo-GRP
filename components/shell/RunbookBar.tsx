@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { useRunbook } from '@/contexts/RunbookContext'
 import { useSequence } from '@/contexts/SequenceContext'
 import { useT } from '@/i18n/I18nProvider'
+import { chargeGroupLabel } from '@/utils/chargeGroups'
 
 /** Compact runner shown on other pages while a runbook is in progress. */
 export default function RunbookBar() {
@@ -19,7 +20,7 @@ export default function RunbookBar() {
     step.type === 'command' || step.type === 'check'
       ? step.text
       : step.type === 'charges'
-        ? t('runbook.chargesStep', { name: step.groupId })
+        ? t('runbook.chargesStep', { name: chargeGroupLabel(step.groupId) })
         : t(`runbook.action.${step.action}` as any)
 
   return (
