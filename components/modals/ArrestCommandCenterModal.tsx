@@ -22,6 +22,7 @@ import { calculateTotals } from '@/utils/chargeCalculator'
 import { money } from '@/utils/reports'
 import { DiscordPostButton } from '@/components/DiscordPost'
 import ArrestProcessingTimer from '@/components/arrest/ArrestProcessingTimer'
+import ChargeGroupPicker from '@/components/charges/ChargeGroups'
 import { useT } from '@/i18n/I18nProvider'
 
 interface ArrestCommandCenterModalProps {
@@ -373,6 +374,17 @@ export default function ArrestCommandCenterModal({ isOpen, onClose }: ArrestComm
                       Active: {allLaws.length} provisions
                     </span>
                   </div>
+
+                  {/* Charge groups: add a whole situation, untick what doesn't apply */}
+                  <ChargeGroupPicker
+                    compact
+                    laws={allLaws}
+                    existingCodes={activeDetention.charges.map((c) => c.code)}
+                    onApply={(entries, group) => {
+                      entries.forEach((e) => addChargeToDetention(e))
+                      showToast(t('groups.applied', { n: entries.length, name: group.name }), 'success')
+                    }}
+                  />
 
                   <div className="relative">
                     <input

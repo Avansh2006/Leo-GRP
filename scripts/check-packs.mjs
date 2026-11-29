@@ -66,6 +66,11 @@ for (const id of fs.readdirSync(serversDir).filter((d) => fs.statSync(path.join(
         const laws = JSON.parse(fs.readFileSync(lawsPath, 'utf8'))
         validateLawsFile(laws).slice(0, 10).forEach((p) => errors.push(`laws.json: ${p}`))
         if (laws.serverId && laws.serverId !== id) errors.push(`laws.json: serverId is "${laws.serverId}" but should be "${id}"`)
+        const codes = new Set((laws.entries || []).map((e) => e.code))
+        for (const g of parts.presets?.chargeTemplates || []) {
+          const missing = (g.chargeCodes || []).filter((c) => !codes.has(c))
+          if (missing.length) errors.push(`presets.json: charge group "${g.id}" uses codes not in laws.json: ${missing.join(", ")}`)
+        }
         if (newestSource > fs.statSync(lawsPath).mtimeMs + 1000) warnings.push(`laws.json is older than its sources. Run: npm run import-laws -- ${id}`)
       } catch (e) {
         errors.push(`laws.json: invalid JSON (${e.message})`)

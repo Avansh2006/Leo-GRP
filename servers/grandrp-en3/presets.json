@@ -3,75 +3,441 @@
     {
       "id": "patrol",
       "name": "🚓 Standard Patrol",
-      "vests": ["Vest Level 3"],
+      "vests": [
+        "Vest Level 3"
+      ],
       "weapons": [
-        { "weapon": "Stun gun", "ammo": "1" },
-        { "weapon": "PDW submachine gun", "ammo": "150" },
-        { "weapon": "Police baton", "ammo": "1" }
+        {
+          "weapon": "Stun gun",
+          "ammo": "1"
+        },
+        {
+          "weapon": "PDW submachine gun",
+          "ammo": "150"
+        },
+        {
+          "weapon": "Police baton",
+          "ammo": "1"
+        }
       ]
     },
     {
       "id": "tactical",
       "name": "⚔️ Tactical Response",
-      "vests": ["Vest Level 5", "Vest Level 6"],
+      "vests": [
+        "Vest Level 5",
+        "Vest Level 6"
+      ],
       "weapons": [
-        { "weapon": "Assault rifle", "ammo": "300" },
-        { "weapon": "Heavy shotgun", "ammo": "50" },
-        { "weapon": "Stun gun", "ammo": "1" },
-        { "weapon": "Armor-piercing pistol", "ammo": "100" }
+        {
+          "weapon": "Assault rifle",
+          "ammo": "300"
+        },
+        {
+          "weapon": "Heavy shotgun",
+          "ammo": "50"
+        },
+        {
+          "weapon": "Stun gun",
+          "ammo": "1"
+        },
+        {
+          "weapon": "Armor-piercing pistol",
+          "ammo": "100"
+        }
       ]
     },
     {
       "id": "undercover",
       "name": "🕵️ Undercover",
-      "vests": ["Vest Level 2"],
+      "vests": [
+        "Vest Level 2"
+      ],
       "weapons": [
-        { "weapon": "Armor-piercing pistol", "ammo": "100" },
-        { "weapon": "Balaclava", "ammo": "1" }
+        {
+          "weapon": "Armor-piercing pistol",
+          "ammo": "100"
+        },
+        {
+          "weapon": "Balaclava",
+          "ammo": "1"
+        }
       ]
     },
     {
       "id": "sniper",
       "name": "🎯 Sniper Support",
-      "vests": ["Vest Level 4"],
+      "vests": [
+        "Vest Level 4"
+      ],
       "weapons": [
-        { "weapon": "Sniper rifle", "ammo": "50" },
-        { "weapon": "Armor-piercing pistol", "ammo": "100" },
-        { "weapon": "Stun gun", "ammo": "1" }
+        {
+          "weapon": "Sniper rifle",
+          "ammo": "50"
+        },
+        {
+          "weapon": "Armor-piercing pistol",
+          "ammo": "100"
+        },
+        {
+          "weapon": "Stun gun",
+          "ammo": "1"
+        }
       ]
     },
     {
       "id": "heavy",
       "name": "💪 Heavy Response",
-      "vests": ["Vest Level 6"],
+      "vests": [
+        "Vest Level 6"
+      ],
       "weapons": [
-        { "weapon": "Light machine gun", "ammo": "500" },
-        { "weapon": "Bullpup assault rifle", "ammo": "300" },
-        { "weapon": "Heavy shotgun", "ammo": "50" },
-        { "weapon": "Armor-piercing pistol", "ammo": "100" }
+        {
+          "weapon": "Light machine gun",
+          "ammo": "500"
+        },
+        {
+          "weapon": "Bullpup assault rifle",
+          "ammo": "300"
+        },
+        {
+          "weapon": "Heavy shotgun",
+          "ammo": "50"
+        },
+        {
+          "weapon": "Armor-piercing pistol",
+          "ammo": "100"
+        }
       ]
     }
   ],
   "chargeTemplates": [
-    { "id": "traffic_stop", "name": "🚦 Basic Traffic Stop", "description": "Common traffic violations", "chargeCodes": ["T.C. 3-1", "T.C. 3-2", "T.C. 3-3"] },
-    { "id": "robbery", "name": "🏪 Store Robbery", "description": "Armed robbery charges", "chargeCodes": ["P.C. 2-1", "P.C. 5-1", "P.C. 9-1"] },
-    { "id": "assault", "name": "👊 Assault & Battery", "description": "Assault related charges", "chargeCodes": ["P.C. 4-1", "P.C. 4-2", "P.C. 9-1"] },
-    { "id": "drug_possession", "name": "💊 Drug Possession", "description": "Drug related charges", "chargeCodes": ["P.C. 8-1", "P.C. 8-2"] },
-    { "id": "weapons", "name": "🔫 Illegal Weapons", "description": "Weapons possession charges", "chargeCodes": ["P.C. 7-1", "P.C. 7-2", "P.C. 7-3"] },
-    { "id": "evading", "name": "🏃 Evading & Resisting", "description": "Evading and resisting arrest", "chargeCodes": ["P.C. 9-3", "P.C. 9-4", "T.C. 3-4"] }
+    {
+      "id": "store_robbery",
+      "icon": "🏪",
+      "name": "Store Robbery",
+      "description": "Robbing a store, usually armed, often with a hostage",
+      "chargeCodes": [
+        "P.C. 2.10.6",
+        "P.C. 2.8.2",
+        "P.C. 2.6.3",
+        "P.C. 3.9",
+        "P.C. 3.10",
+        "P.C. 2.5.1",
+        "P.C. 2.5.2",
+        "P.C. 2.5.3",
+        "P.C. 2.5.4",
+        "P.C. 2.5.5",
+        "P.C. 2.5.6",
+        "P.C. 2.5.8",
+        "P.C. 2.4.1",
+        "P.C. 2.4.2",
+        "P.C. 2.11.2",
+        "P.C. 3.5",
+        "P.C. 3.6",
+        "P.C. 3.18.1"
+      ]
+    },
+    {
+      "id": "atm_robbery",
+      "icon": "🏧",
+      "name": "ATM Robbery",
+      "description": "Looting an ATM, often with prohibited tools",
+      "chargeCodes": [
+        "P.C. 2.10.2",
+        "P.C. 2.4.1",
+        "P.C. 2.4.2",
+        "P.C. 2.11.3",
+        "P.C. 2.5.1",
+        "P.C. 2.5.2",
+        "P.C. 2.5.3",
+        "P.C. 2.5.4",
+        "P.C. 2.5.5",
+        "P.C. 2.5.6",
+        "P.C. 2.5.8",
+        "P.C. 3.9",
+        "P.C. 3.10",
+        "P.C. 3.5",
+        "P.C. 3.6",
+        "P.C. 3.18.1"
+      ]
+    },
+    {
+      "id": "bank_robbery",
+      "icon": "🏦",
+      "name": "Bank Robbery",
+      "description": "Organized armed robbery of a bank with hostages",
+      "chargeCodes": [
+        "P.C. 2.10.6",
+        "P.C. 2.8.2",
+        "P.C. 2.8.1",
+        "P.C. 2.6.3",
+        "P.C. 3.1.5",
+        "P.C. 3.1.6",
+        "P.C. 2.11.2",
+        "P.C. 3.9",
+        "P.C. 3.10",
+        "P.C. 2.5.1",
+        "P.C. 2.5.2",
+        "P.C. 2.5.3",
+        "P.C. 2.5.4",
+        "P.C. 2.5.5",
+        "P.C. 2.5.6",
+        "P.C. 2.5.8",
+        "P.C. 2.4.2",
+        "P.C. 3.5",
+        "P.C. 3.6",
+        "P.C. 3.18.1"
+      ]
+    },
+    {
+      "id": "shots_at_police",
+      "icon": "🎯",
+      "name": "Shooting at Officers",
+      "description": "Firing on or attacking public servants",
+      "chargeCodes": [
+        "P.C. 3.10",
+        "P.C. 3.9",
+        "P.C. 2.6.4",
+        "P.C. 2.5.8",
+        "P.C. 2.5.6",
+        "P.C. 2.5.4",
+        "P.C. 2.5.5",
+        "P.C. 2.5.2",
+        "P.C. 2.5.3",
+        "P.C. 2.5.1",
+        "P.C. 3.5",
+        "P.C. 3.6",
+        "P.C. 3.18.1"
+      ]
+    },
+    {
+      "id": "kidnapping",
+      "icon": "🚐",
+      "name": "Kidnapping",
+      "description": "Taking or holding someone against their will",
+      "chargeCodes": [
+        "P.C. 2.8.1",
+        "P.C. 2.8.3",
+        "P.C. 2.8.2",
+        "P.C. 2.6.3",
+        "P.C. 2.6.1",
+        "P.C. 2.5.1",
+        "P.C. 2.5.2",
+        "P.C. 2.5.3",
+        "P.C. 2.5.4",
+        "P.C. 2.5.5",
+        "P.C. 2.5.6",
+        "P.C. 2.5.8",
+        "P.C. 3.5",
+        "P.C. 3.6",
+        "P.C. 3.18.1"
+      ]
+    },
+    {
+      "id": "gang_shootout",
+      "icon": "💥",
+      "name": "Gang Shootout",
+      "description": "Armed group violence in public",
+      "chargeCodes": [
+        "P.C. 2.6.4",
+        "P.C. 2.6.5",
+        "P.C. 2.5.8",
+        "P.C. 2.5.6",
+        "P.C. 2.5.4",
+        "P.C. 2.5.5",
+        "P.C. 2.5.2",
+        "P.C. 2.5.3",
+        "P.C. 2.5.1",
+        "P.C. 3.1.5",
+        "P.C. 2.9.6",
+        "P.C. 3.9",
+        "P.C. 3.10",
+        "P.C. 3.5",
+        "P.C. 3.6",
+        "P.C. 3.18.1"
+      ]
+    },
+    {
+      "id": "drug_dealing",
+      "icon": "💊",
+      "name": "Drug Possession / Dealing",
+      "description": "Possession, supply or cultivation of drugs",
+      "chargeCodes": [
+        "P.C. 2.1.1",
+        "P.C. 2.1.2",
+        "P.C. 2.1.3",
+        "P.C. 2.2.1",
+        "P.C. 2.2.2",
+        "P.C. 2.2.3",
+        "P.C. 2.2.4",
+        "P.C. 2.2.5",
+        "P.C. 2.3",
+        "P.C. 2.4.1",
+        "P.C. 2.4.2",
+        "P.C. 2.4.3",
+        "P.C. 2.5.1",
+        "P.C. 2.5.2",
+        "P.C. 2.5.3",
+        "P.C. 2.5.4",
+        "P.C. 2.5.5",
+        "P.C. 3.5",
+        "P.C. 3.6",
+        "P.C. 3.18.1"
+      ]
+    },
+    {
+      "id": "weapons_stop",
+      "icon": "🔫",
+      "name": "Weapons Violations",
+      "description": "Illegal carrying or possession of weapons",
+      "chargeCodes": [
+        "P.C. 2.5.1",
+        "P.C. 2.5.2",
+        "P.C. 2.5.3",
+        "P.C. 2.5.4",
+        "P.C. 2.5.5",
+        "P.C. 2.5.6",
+        "P.C. 2.5.7",
+        "P.C. 2.5.8",
+        "P.C. 2.4.1",
+        "P.C. 2.4.2",
+        "P.C. 3.6"
+      ]
+    },
+    {
+      "id": "vehicle_pursuit",
+      "icon": "🚓",
+      "name": "Vehicle Pursuit",
+      "description": "Fleeing police in a vehicle",
+      "chargeCodes": [
+        "P.C. 3.18.1",
+        "P.C. 3.5",
+        "P.C. 6.5",
+        "P.C. 6.5.1",
+        "P.C. 6.5.2",
+        "P.C. 6.1.3",
+        "P.C. 6.6",
+        "T.C. 3.2.1",
+        "T.C. 3.2.2",
+        "T.C. 2.1",
+        "P.C. 2.10.5",
+        "T.C. 3.5",
+        "P.C. 3.6"
+      ]
+    },
+    {
+      "id": "car_theft",
+      "icon": "🚗",
+      "name": "Grand Theft Auto",
+      "description": "Stealing a vehicle",
+      "chargeCodes": [
+        "P.C. 2.10.5",
+        "P.C. 2.10.3",
+        "P.C. 2.11.3",
+        "T.C. 2.1",
+        "P.C. 3.5",
+        "P.C. 3.6",
+        "P.C. 3.18.1"
+      ]
+    },
+    {
+      "id": "trespass_breakin",
+      "icon": "🚪",
+      "name": "Trespassing / Break-in",
+      "description": "Entering property or state facilities unlawfully",
+      "chargeCodes": [
+        "P.C. 3.4.1",
+        "P.C. 3.4.2",
+        "P.C. 3.4.3",
+        "P.C. 2.10.3",
+        "P.C. 2.11.3",
+        "P.C. 2.4.1",
+        "P.C. 3.5",
+        "P.C. 3.6",
+        "P.C. 3.18.1"
+      ]
+    },
+    {
+      "id": "traffic_stop",
+      "icon": "🚦",
+      "name": "Traffic Stop",
+      "description": "Common traffic violations",
+      "chargeCodes": [
+        "P.C. 6.1.1",
+        "P.C. 6.1.2",
+        "P.C. 6.1.3",
+        "P.C. 6.5",
+        "T.C. 2.1",
+        "T.C. 3.2.1",
+        "T.C. 3.4.2",
+        "T.C. 3.5",
+        "P.C. 6.6",
+        "P.C. 3.6",
+        "P.C. 3.5"
+      ]
+    }
   ],
   "events": [
-    { "id": "store_robbery", "name": "Store Robbery", "icon": "🏪" },
-    { "id": "traffic_stop", "name": "Traffic Stop", "icon": "🚗" },
-    { "id": "traffic_pursuit", "name": "Traffic Pursuit", "icon": "🚓" },
-    { "id": "gang_activity", "name": "Gang Activity", "icon": "👥" },
-    { "id": "drug_bust", "name": "Drug Bust", "icon": "💊" },
-    { "id": "weapon_seizure", "name": "Weapon Seizure", "icon": "🔫" },
-    { "id": "hostage_situation", "name": "Hostage Situation", "icon": "🆘" },
-    { "id": "bank_robbery", "name": "Bank Robbery", "icon": "🏦" },
-    { "id": "vehicle_theft", "name": "Vehicle Theft", "icon": "🚙" },
-    { "id": "domestic_disturbance", "name": "Domestic Disturbance", "icon": "🏠" },
-    { "id": "assault_call", "name": "Assault Call", "icon": "👊" },
-    { "id": "checkpoint", "name": "Checkpoint", "icon": "🛑" }
+    {
+      "id": "store_robbery",
+      "name": "Store Robbery",
+      "icon": "🏪"
+    },
+    {
+      "id": "traffic_stop",
+      "name": "Traffic Stop",
+      "icon": "🚗"
+    },
+    {
+      "id": "traffic_pursuit",
+      "name": "Traffic Pursuit",
+      "icon": "🚓"
+    },
+    {
+      "id": "gang_activity",
+      "name": "Gang Activity",
+      "icon": "👥"
+    },
+    {
+      "id": "drug_bust",
+      "name": "Drug Bust",
+      "icon": "💊"
+    },
+    {
+      "id": "weapon_seizure",
+      "name": "Weapon Seizure",
+      "icon": "🔫"
+    },
+    {
+      "id": "hostage_situation",
+      "name": "Hostage Situation",
+      "icon": "🆘"
+    },
+    {
+      "id": "bank_robbery",
+      "name": "Bank Robbery",
+      "icon": "🏦"
+    },
+    {
+      "id": "vehicle_theft",
+      "name": "Vehicle Theft",
+      "icon": "🚙"
+    },
+    {
+      "id": "domestic_disturbance",
+      "name": "Domestic Disturbance",
+      "icon": "🏠"
+    },
+    {
+      "id": "assault_call",
+      "name": "Assault Call",
+      "icon": "👊"
+    },
+    {
+      "id": "checkpoint",
+      "name": "Checkpoint",
+      "icon": "🛑"
+    }
   ]
 }

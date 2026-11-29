@@ -75,7 +75,7 @@ export default function Header({ onToggleMobileSidebar }: HeaderProps) {
 
         {/* Section title */}
         <div className="hidden sm:flex items-center gap-2">
-          <span className="text-sm font-semibold text-on-surface tracking-tight">
+          <span className="text-sm font-semibold text-on-surface tracking-tight whitespace-nowrap">
             {getSectionTitle()}
           </span>
         </div>
@@ -83,7 +83,7 @@ export default function Header({ onToggleMobileSidebar }: HeaderProps) {
         {/* Search / Command Palette Button */}
         <button
           onClick={() => setIsCommandPaletteOpen(true)}
-          className="flex items-center gap-2.5 h-9 min-w-0 md:w-72 bg-surface-container-low/80 hover:bg-surface-container border border-outline-variant hover:border-outline/60 rounded-lg px-3 text-on-surface-variant transition-colors group"
+          className="flex items-center gap-2.5 h-9 min-w-0 md:w-56 xl:w-72 bg-surface-container-low/80 hover:bg-surface-container border border-outline-variant hover:border-outline/60 rounded-lg px-3 text-on-surface-variant transition-colors group"
           title={t('header.searchHint')}
         >
           <svg className="w-4 h-4 text-outline group-hover:text-primary transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
