@@ -47,7 +47,7 @@ export const ToastProvider = ({ children }: { children: ReactNode }) => {
                 ? 'bg-red-700 border-red-500'
                 : toast.type === 'warning'
                 ? 'bg-amber-700 border-amber-500'
-                : 'bg-blue-700 border-blue-500'
+                : 'bg-primary-container border-primary'
             }`}
           >
             {toast.message}

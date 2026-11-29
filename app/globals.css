@@ -2,61 +2,182 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Design tokens: "refined dark tactical".
+ * Colors are "R G B" triplets consumed by tailwind.config.ts as rgb(var(--c-x) / alpha).
+ * Dark is the default; .light switches the palette; data-color-scheme switches the accent.
+ */
 @layer base {
-  :root {
-    --bg-primary: 243 244 246;
-    --bg-secondary: 255 255 255;
-    --bg-tertiary: 249 250 251;
-    --text-primary: 17 24 39;
-    --text-secondary: 75 85 99;
-    --border: 229 231 235;
+  :root,
+  .dark {
+    color-scheme: dark;
+    --c-background: 9 11 15;
+    --c-surface-lowest: 6 8 11;
+    --c-surface-dim: 12 15 19;
+    --c-surface-low: 15 18 24;
+    --c-surface: 20 24 31;
+    --c-surface-high: 27 32 41;
+    --c-surface-highest: 35 41 52;
+    --c-surface-bright: 47 54 66;
+    --c-on-surface: 231 234 240;
+    --c-on-surface-variant: 150 160 177;
+    --c-outline: 104 114 131;
+    --c-outline-variant: 38 44 55;
+
+    --c-success: 52 211 153;
+    --c-success-strong: 16 185 129;
+    --c-on-success: 2 44 34;
+    --c-warning: 251 191 36;
+    --c-warning-strong: 217 119 6;
+    --c-on-warning: 60 30 0;
+    --c-danger: 248 113 113;
+    --c-danger-strong: 153 27 27;
+
+    /* accent (blue default) */
+    --c-primary: 99 162 255;
+    --c-primary-strong: 59 130 246;
+    --c-on-primary: 3 15 36;
+
+    --glow-strength: 0.1;
   }
 
-  .dark {
-    --bg-primary: 19 19 21;
-    --bg-secondary: 32 31 34;
-    --bg-tertiary: 42 42 44;
-    --text-primary: 229 225 228;
-    --text-secondary: 194 198 214;
-    --border: 66 71 84;
+  .light {
+    color-scheme: light;
+    --c-background: 244 246 250;
+    --c-surface-lowest: 255 255 255;
+    --c-surface-dim: 236 240 245;
+    --c-surface-low: 250 251 253;
+    --c-surface: 241 244 248;
+    --c-surface-high: 231 235 242;
+    --c-surface-highest: 220 226 235;
+    --c-surface-bright: 255 255 255;
+    --c-on-surface: 15 23 42;
+    --c-on-surface-variant: 75 85 105;
+    --c-outline: 138 148 165;
+    --c-outline-variant: 214 220 230;
+
+    --c-success: 4 120 87;
+    --c-success-strong: 5 150 105;
+    --c-on-success: 255 255 255;
+    --c-warning: 180 83 9;
+    --c-warning-strong: 217 119 6;
+    --c-on-warning: 255 255 255;
+    --c-danger: 200 30 30;
+    --c-danger-strong: 254 226 226;
+
+    --c-primary: 37 99 235;
+    --c-primary-strong: 29 78 216;
+    --c-on-primary: 255 255 255;
+
+    --glow-strength: 0.06;
+  }
+
+  /* Accent colors (Header → Theme settings) */
+  [data-color-scheme='purple'] { --c-primary: 167 139 250; --c-primary-strong: 139 92 246; --c-on-primary: 22 8 48; }
+  [data-color-scheme='green']  { --c-primary: 74 222 128;  --c-primary-strong: 34 197 94;  --c-on-primary: 3 30 14; }
+  [data-color-scheme='red']    { --c-primary: 248 113 113; --c-primary-strong: 239 68 68;  --c-on-primary: 45 6 6; }
+  [data-color-scheme='orange'] { --c-primary: 251 146 60;  --c-primary-strong: 249 115 22; --c-on-primary: 48 18 0; }
+  .light[data-color-scheme='purple'] { --c-primary: 124 58 237; --c-primary-strong: 109 40 217; --c-on-primary: 255 255 255; }
+  .light[data-color-scheme='green']  { --c-primary: 21 128 61;  --c-primary-strong: 22 101 52;  --c-on-primary: 255 255 255; }
+  .light[data-color-scheme='red']    { --c-primary: 220 38 38;  --c-primary-strong: 185 28 28;  --c-on-primary: 255 255 255; }
+  .light[data-color-scheme='orange'] { --c-primary: 194 65 12;  --c-primary-strong: 154 52 18;  --c-on-primary: 255 255 255; }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   body {
-    @apply bg-background text-on-surface min-h-screen transition-colors antialiased;
+    @apply bg-background text-on-surface min-h-screen antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    background-image:
+      radial-gradient(1100px 520px at 12% -12%, rgb(var(--c-primary) / var(--glow-strength)), transparent 62%),
+      radial-gradient(900px 480px at 100% 0%, rgb(var(--c-primary) / calc(var(--glow-strength) * 0.5)), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgb(var(--c-primary) / 0.3);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-primary) / 0.7);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
 @layer components {
   .card {
-    @apply bg-surface-container-low border border-outline-variant rounded-md shadow-sm;
+    @apply rounded-xl border border-outline-variant bg-surface-container-low/90 shadow-card backdrop-blur-[2px];
   }
-  
+
+  .panel {
+    @apply rounded-lg border border-outline-variant bg-surface-container;
+  }
+
   .btn {
-    @apply px-3.5 py-1.5 rounded font-medium transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-primary;
+    @apply inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-lg text-sm font-medium
+      transition-[background-color,border-color,color,box-shadow,transform] duration-150
+      active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
   }
-  
+
   .btn-primary {
-    @apply bg-primary hover:bg-primary-container text-on-primary font-semibold;
+    @apply bg-primary text-on-primary font-semibold hover:bg-primary-container shadow-[0_1px_0_0_rgb(255_255_255/0.18)_inset];
   }
-  
+
   .btn-secondary {
-    @apply bg-surface-container-high hover:bg-surface-variant text-on-surface border border-outline-variant;
+    @apply bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest;
   }
-  
+
+  .btn-ghost {
+    @apply text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high;
+  }
+
+  .btn-danger {
+    @apply bg-error/15 text-error border border-error/30 hover:bg-error/25;
+  }
+
   .input {
-    @apply bg-surface-dim border border-outline-variant text-on-surface rounded px-3 py-1.5 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-mono text-sm;
+    @apply h-9 rounded-lg border border-outline-variant bg-surface-container-lowest px-3 text-sm text-on-surface
+      placeholder:text-on-surface-variant/50 transition-[border-color,box-shadow]
+      focus:outline-none focus:border-primary/70 focus:ring-2 focus:ring-primary/20;
   }
-  
+
+  textarea.input {
+    @apply h-auto py-2;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide;
+  }
+
+  .kbd {
+    @apply inline-flex items-center rounded border border-outline-variant bg-surface-container-high px-1.5 font-mono text-[10px] text-on-surface-variant;
+  }
+
+  .section-title {
+    @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-on-surface-variant;
+  }
+
   .table-header {
-    @apply bg-surface-container-lowest text-on-surface-variant font-semibold text-xs uppercase tracking-wider font-mono;
+    @apply bg-surface-container-lowest text-on-surface-variant font-semibold text-[11px] uppercase tracking-wider;
   }
-  
+
   .table-row {
     @apply border-b border-outline-variant hover:bg-surface-container transition-colors;
   }
-  
+
   .code-block {
-    @apply bg-surface-container-lowest border border-outline-variant rounded p-3 font-mono text-xs overflow-x-auto;
+    @apply rounded-lg border border-outline-variant bg-surface-container-lowest p-3 font-mono text-xs overflow-x-auto;
   }
 
   .font-label-caps {
@@ -68,21 +189,37 @@
   }
 }
 
-/* Tactical Precision custom scrollbar */
+/* Status colors written as fixed Tailwind shades (text-amber-400 etc.) are tuned for dark
+   backgrounds; give them readable equivalents in light mode. */
+.light .text-amber-300, .light .text-amber-400 { color: rgb(180 83 9); }
+.light .text-red-300, .light .text-red-400, .light .text-rose-300, .light .text-rose-400 { color: rgb(200 30 30); }
+.light .text-emerald-300, .light .text-emerald-400, .light .text-green-300, .light .text-green-400 { color: rgb(4 120 87); }
+.light .text-purple-300, .light .text-purple-400 { color: rgb(109 40 217); }
+.light .text-sky-300, .light .text-sky-400, .light .text-cyan-300, .light .text-cyan-400 { color: rgb(3 105 161); }
+
+/* Scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #131315;
+  background: transparent;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: #353437;
-  border-radius: 3px;
+  background: rgb(var(--c-outline-variant));
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--c-outline) / 0.6);
+  background-clip: padding-box;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #424754;
+/* Buttons and dropdowns read better in the sans font; monospace stays for data, codes and labels */
+button.font-mono,
+a.font-mono[href],
+select.font-mono {
+  font-family: var(--font-sans), Inter, system-ui, sans-serif;
+  letter-spacing: 0;
 }

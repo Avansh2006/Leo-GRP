@@ -9,6 +9,8 @@
  */
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import { useCase } from '@/contexts/CaseContext'
+import { fillPlaceholders } from '@/utils/placeholders'
 
 export interface Sequence {
   title: string
@@ -21,7 +23,8 @@ interface SequenceState extends Sequence {
 
 interface SequenceContextValue {
   sequence: SequenceState | null
-  startSequence: (seq: Sequence) => void
+  /** Resolves false if the officer cancelled the case-details prompt */
+  startSequence: (seq: Sequence) => Promise<boolean>
   next: () => void
   prev: () => void
   stop: () => void
@@ -51,12 +54,21 @@ export function SequenceProvider({ children }: { children: React.ReactNode }) {
     } catch {}
   }, [sequence])
 
-  const startSequence = useCallback((seq: Sequence) => {
-    const steps = seq.steps.filter((s) => s.trim())
-    if (steps.length === 0) return
-    copy(steps[0])
-    setSequence({ title: seq.title, steps, index: 0 })
-  }, [])
+  const { prepare } = useCase()
+  const startSequence = useCallback(
+    async (seq: Sequence) => {
+      const raw = seq.steps.filter((s) => s.trim())
+      if (raw.length === 0) return false
+      // Ask once for any {placeholders} used anywhere in the sequence
+      const values = await prepare(raw)
+      if (!values) return false
+      const steps = raw.map((s) => fillPlaceholders(s, values))
+      copy(steps[0])
+      setSequence({ title: seq.title, steps, index: 0 })
+      return true
+    },
+    [prepare]
+  )
 
   const go = useCallback((delta: number) => {
     setSequence((cur) => {

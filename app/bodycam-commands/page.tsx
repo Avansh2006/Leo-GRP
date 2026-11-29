@@ -11,6 +11,8 @@ import { useToast } from '@/components/ToastProvider'
 import { useProductivity } from '@/contexts/ProductivityContext'
 import { useDuty } from '@/contexts/DutyContext'
 import { useSequence } from '@/contexts/SequenceContext'
+import { useCase } from '@/contexts/CaseContext'
+import CommandText from '@/components/CommandText'
 import { useServerPack, resolveCommandCategories, resolveRadioChannels } from '@/servers'
 import { useT } from '@/i18n/I18nProvider'
 
@@ -33,6 +35,7 @@ export default function BodycamCommandsPage() {
   const { recordRecentItem, pinItem, unpinItem, isItemPinned } = useProductivity()
   const pack = useServerPack()
   const { startSequence } = useSequence()
+  const { copyFilled } = useCase()
   const organizations = pack.departments.map((d) => d.id)
   const [expandedCategories, setExpandedCategories] = useState<string[]>(() =>
     pack.commands.categories.filter((c) => c.expanded).map((c) => c.id)
@@ -86,13 +89,15 @@ export default function BodycamCommandsPage() {
     )
   }
 
-  const handleCopy = (text: string, label?: string) => {
-    navigator.clipboard.writeText(text)
+  const handleCopy = async (text: string, label?: string) => {
+    // Fills {suspect}, {plate}… (asks once for anything missing)
+    const filled = await copyFilled(text)
+    if (filled === null) return
     recordRecentItem({
       type: 'command',
       targetId: text,
       title: label || text.slice(0, 35),
-      subtitle: text,
+      subtitle: filled,
     })
     showToast(t('bodycam.copied'), 'success')
   }
@@ -120,7 +125,7 @@ export default function BodycamCommandsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-bold text-primary">{t('bodycam.title', { org: currentOrganization })}</h1>
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface">{t('bodycam.title', { org: currentOrganization })}</h1>
             <span className="px-2 py-0.5 bg-primary/20 text-primary border border-primary/40 font-mono text-xs font-bold rounded">
               {t('bodycam.active', { org: currentOrganization })}
             </span>
@@ -161,9 +166,8 @@ export default function BodycamCommandsPage() {
                 <div className="flex items-stretch bg-surface-container-low">
                 {category.commands.length > 1 && (
                   <button
-                    onClick={() => {
-                      startSequence({ title: category.name, steps: category.commands.map((c) => c.text) })
-                      showToast(t('seq.started'), 'success')
+                    onClick={async () => {
+                      if (await startSequence({ title: category.name, steps: category.commands.map((c) => c.text) })) showToast(t('seq.started'), 'success')
                     }}
                     className="px-3 text-[11px] font-mono font-bold text-primary hover:bg-primary/10 border-r border-outline-variant/60 flex-shrink-0"
                     title={t('seq.buttonHint')}
@@ -206,9 +210,7 @@ export default function BodycamCommandsPage() {
                             <p className="text-[11px] font-semibold text-primary font-mono">{command.label}</p>
                           )}
                           <div className="flex items-start gap-2 bg-surface-dim border border-outline-variant/60 p-2.5 rounded hover:border-outline transition-colors group">
-                            <code className="flex-1 text-on-surface text-xs font-mono break-words leading-relaxed select-text">
-                              {command.text}
-                            </code>
+                            <CommandText text={command.text} className="flex-1 text-on-surface text-xs font-mono break-words leading-relaxed select-text" />
                             <div className="flex items-center gap-1 flex-shrink-0">
                               <button
                                 onClick={() => handleTogglePin(command, category.name)}
@@ -282,9 +284,7 @@ export default function BodycamCommandsPage() {
                       const isPinned = isItemPinned('command', command.text)
                       return (
                         <div key={idx} className="flex items-start gap-2 bg-surface-dim border border-outline-variant/60 p-2.5 rounded hover:border-outline transition-colors group">
-                          <code className="flex-1 text-on-surface text-xs font-mono break-words leading-relaxed select-text">
-                            {command.text}
-                          </code>
+                          <CommandText text={command.text} className="flex-1 text-on-surface text-xs font-mono break-words leading-relaxed select-text" />
                           <div className="flex items-center gap-1 flex-shrink-0">
                             <button
                               onClick={() => handleTogglePin(command, category.name)}

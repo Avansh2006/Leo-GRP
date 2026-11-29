@@ -24,6 +24,8 @@ export interface RenderOptions {
   timeZone?: string
   /** Locale used for month names, e.g. "en-GB" */
   locale?: string
+  /** Milliseconds added before formatting (servers set by an offset rather than a zone) */
+  shiftMs?: number
 }
 
 type Node =
@@ -85,8 +87,9 @@ export function hasValue(v: TemplateValue): boolean {
 
 /** Format a date with simple tokens in the given time zone. */
 export function formatDate(value: Date | string, format: string, opts: RenderOptions = {}): string {
-  const date = value instanceof Date ? value : new Date(value)
-  if (isNaN(date.getTime())) return String(value)
+  const raw = value instanceof Date ? value : new Date(value)
+  if (isNaN(raw.getTime())) return String(value)
+  const date = opts.shiftMs ? new Date(raw.getTime() + opts.shiftMs) : raw
   const parts: Record<string, string> = {}
   new Intl.DateTimeFormat('en-GB', {
     timeZone: opts.timeZone || 'UTC',

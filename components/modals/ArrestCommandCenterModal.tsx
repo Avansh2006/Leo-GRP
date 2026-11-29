@@ -22,6 +22,7 @@ import { calculateTotals } from '@/utils/chargeCalculator'
 import { money } from '@/utils/reports'
 import { DiscordPostButton } from '@/components/DiscordPost'
 import ArrestProcessingTimer from '@/components/arrest/ArrestProcessingTimer'
+import ChargeGroupPicker from '@/components/charges/ChargeGroups'
 import { useT } from '@/i18n/I18nProvider'
 
 interface ArrestCommandCenterModalProps {
@@ -374,6 +375,17 @@ export default function ArrestCommandCenterModal({ isOpen, onClose }: ArrestComm
                     </span>
                   </div>
 
+                  {/* Charge groups: add a whole situation, untick what doesn't apply */}
+                  <ChargeGroupPicker
+                    compact
+                    laws={allLaws}
+                    existingCodes={activeDetention.charges.map((c) => c.code)}
+                    onApply={(entries, group) => {
+                      entries.forEach((e) => addChargeToDetention(e))
+                      showToast(t('groups.applied', { n: entries.length, name: group.name }), 'success')
+                    }}
+                  />
+
                   <div className="relative">
                     <input
                       type="text"
@@ -408,7 +420,7 @@ export default function ArrestCommandCenterModal({ isOpen, onClose }: ArrestComm
                       onClick={() => setSelectedCategoryFilter('traffic')}
                       className={`px-2 py-0.5 rounded transition-colors ${
                         selectedCategoryFilter === 'traffic'
-                          ? 'bg-blue-500/20 text-blue-400 border border-blue-500/40'
+                          ? 'bg-primary/20 text-primary border border-primary/40'
                           : 'text-on-surface-variant hover:text-on-surface bg-surface-container-lowest'
                       }`}
                     >
@@ -478,7 +490,7 @@ export default function ArrestCommandCenterModal({ isOpen, onClose }: ArrestComm
                               <span className="text-amber-400 font-bold">Fine: {entry.fine}</span>
                             )}
                             {entry.sentence && entry.sentence !== '-' && (
-                              <span className="text-blue-400">Sentence: {entry.sentence}</span>
+                              <span className="text-primary">Sentence: {entry.sentence}</span>
                             )}
                             {entry.stars && entry.stars !== '-' && <span>{entry.stars}</span>}
                             {entry.bail && entry.bail !== '-' && <span>Bail: {entry.bail}</span>}
@@ -588,7 +600,7 @@ export default function ArrestCommandCenterModal({ isOpen, onClose }: ArrestComm
                               </span>
                             )}
                             {charge.sentence && charge.sentence !== '-' && (
-                              <span className="text-blue-400">Sentence: {charge.sentence}</span>
+                              <span className="text-primary">Sentence: {charge.sentence}</span>
                             )}
                             {charge.stars && charge.stars !== '-' && <span>{charge.stars}</span>}
                             {charge.bail && charge.bail !== '-' && <span>Bail: {charge.bail}</span>}
@@ -634,7 +646,7 @@ export default function ArrestCommandCenterModal({ isOpen, onClose }: ArrestComm
                   </div>
                   <div>
                     <div className="text-[10px] uppercase text-on-surface-variant">Total Sentence</div>
-                    <div className="font-bold text-blue-400">
+                    <div className="font-bold text-primary">
                       {detentionTotals.totalSentenceMonths > 0 ? `${detentionTotals.totalSentenceMonths}m${detentionTotals.sentenceCapped ? " (max)" : ""}` : "-"}
                     </div>
                   </div>

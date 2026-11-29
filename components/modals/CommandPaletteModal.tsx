@@ -10,6 +10,9 @@ import { useToast } from '@/components/ToastProvider'
 import { loadAllLawData, LawEntry } from '@/utils/htmlParser'
 import { useServerPack, useFeature, resolvePaletteCommands, resolveCommandCategories } from '@/servers'
 import { useSequence } from '@/contexts/SequenceContext'
+import { useCase } from '@/contexts/CaseContext'
+import { useRunbook } from '@/contexts/RunbookContext'
+import { listRunbooks } from '@/utils/runbooks'
 
 interface PaletteItem {
   id: string
@@ -86,6 +89,7 @@ export default function CommandPaletteModal() {
 
   // Commands flagged for the palette in the active server pack, filled in for the current organization
   const pack = useServerPack()
+  const { copyFilled } = useCase()
   const assistantEnabled = useFeature('legalAssistant')
   const appCommands: PaletteItem[] = useMemo(() => {
     const org = currentOrganization || pack.server.defaultDepartment
@@ -99,19 +103,20 @@ export default function CommandPaletteModal() {
         category: 'Commands' as const,
         icon: meta.icon,
         keywords: [...(meta.keywords ?? []), org.toLowerCase()],
-        action: () => {
-          navigator.clipboard.writeText(text)
+        action: async () => {
+          const filled = await copyFilled(text)
+          if (filled === null) return
           recordRecentItem({
             type: 'command',
             targetId: text,
             title: meta.title,
-            subtitle: text,
+            subtitle: filled,
           })
           showToast(`Command copied: ${meta.toast ?? meta.title}`, 'success')
         },
       }
     })
-  }, [pack, currentOrganization, recordRecentItem, showToast])
+  }, [pack, currentOrganization, recordRecentItem, showToast, copyFilled])
 
   // Pages
   const pageItems: PaletteItem[] = useMemo(
@@ -470,6 +475,27 @@ export default function CommandPaletteModal() {
       }))
   }, [pack, currentOrganization, startSequence])
 
+  // Runbooks: start one straight from Ctrl+K
+  const { start: startRunbook } = useRunbook()
+  const runbookItems: PaletteItem[] = useMemo(
+    () =>
+      isCommandPaletteOpen
+        ? listRunbooks().map((rb) => ({
+            id: `rb-${rb.id}`,
+            title: `Runbook: ${rb.name}`,
+            subtitle: rb.description,
+            category: 'Actions' as const,
+            icon: rb.icon || '📋',
+            keywords: ['runbook', 'scenario', 'start', ...rb.name.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)],
+            action: () => {
+              startRunbook(rb, { newCase: true })
+              router.push('/runbooks')
+            },
+          }))
+        : [],
+    [isCommandPaletteOpen, startRunbook, router]
+  )
+
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase()
     if (!q) {
@@ -482,6 +508,7 @@ export default function CommandPaletteModal() {
       ...pageItems,
       ...appCommands,
       ...sequenceItems,
+      ...runbookItems,
       ...legislationPaletteItems,
       ...pinnedPaletteItems,
       ...qaPaletteItems,
@@ -528,6 +555,7 @@ export default function CommandPaletteModal() {
     pageItems,
     appCommands,
     sequenceItems,
+    runbookItems,
     pinnedPaletteItems,
     qaPaletteItems,
     noteItems,

@@ -6,15 +6,10 @@ import { useToast } from '@/components/ToastProvider'
 import { useDuty } from '@/contexts/DutyContext'
 import { useProductivity } from '@/contexts/ProductivityContext'
 import { loadAllLawData, filterLawEntries, LawEntry } from '@/utils/htmlParser'
-import {
-  ChargeTemplate,
-  getCustomChargeTemplates,
-  saveCustomChargeTemplate,
-  deleteCustomChargeTemplate,
-} from '@/utils/presets'
 import { useServerPack, useFeature } from '@/servers'
 import { calculateTotals as calculateChargeTotals, parseFineAmount, parseSentenceMonths, starCount } from '@/utils/chargeCalculator'
 import { money } from '@/utils/reports'
+import ChargeGroupPicker from '@/components/charges/ChargeGroups'
 import IssueFineModal from '@/components/modals/IssueFineModal'
 import IssueArrestModal from '@/components/modals/IssueArrestModal'
 import StartDetentionModal from '@/components/modals/StartDetentionModal'
@@ -59,10 +54,6 @@ function PatrolmanGuideContent() {
   // Charge collector state
   const [selectedCharges, setSelectedCharges] = useState<LawEntry[]>([])
   const [isArrestModalOpen, setIsArrestModalOpen] = useState(false)
-  const [showTemplates, setShowTemplates] = useState(false)
-  const [customTemplates, setCustomTemplates] = useState<ChargeTemplate[]>([])
-  const [saveTemplateName, setSaveTemplateName] = useState('')
-  const [saveTemplateDesc, setSaveTemplateDesc] = useState('')
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1)
@@ -71,7 +62,6 @@ function PatrolmanGuideContent() {
   // Load initial data and track visit
   useEffect(() => {
     loadData()
-    setCustomTemplates(getCustomChargeTemplates())
     recordRecentItem({
       type: 'page',
       targetId: '/patrolman-guide',
@@ -270,7 +260,7 @@ function PatrolmanGuideContent() {
               Penal Codes of San Andreas
             </span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold text-on-surface flex items-center gap-2">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-on-surface flex items-center gap-2">
             <span>⚖️</span> {t('guide.title')}
           </h1>
           <p className="text-xs sm:text-sm text-on-surface-variant mt-0.5 font-sans">
@@ -409,6 +399,24 @@ function PatrolmanGuideContent() {
             </button>
           ))}
         </div>
+      </div>
+
+      {/* Charge groups: pick a situation, untick what doesn't apply, add to the collector */}
+      <div className="card p-4">
+        <ChargeGroupPicker
+          laws={data}
+          existingCodes={selectedCharges.map((c) => c.code)}
+          onApply={(entries, group) => {
+            const have = new Set(selectedCharges.map((c) => c.code))
+            const fresh = entries.filter((e) => !have.has(e.code))
+            setSelectedCharges((prev) => [...prev, ...fresh])
+            if (activeDetention) {
+              const inDetention = new Set(activeDetention.charges.map((c) => c.code))
+              fresh.filter((e) => !inDetention.has(e.code)).forEach((e) => addChargeToDetention(e))
+            }
+            showToast(t('groups.applied', { n: fresh.length, name: group.name }), 'success')
+          }}
+        />
       </div>
 
       {/* Charge Collector Sticky Summary (if any selected) */}

@@ -28,7 +28,7 @@ const grandRpEn3: ServerPack = {
   server: grpServer as ServerPack['server'],
   departments: grpDepartments,
   commands: grpCommands as ServerPack['commands'],
-  presets: grpPresets,
+  presets: grpPresets as ServerPack['presets'],
   legislation: grpLegislation as ServerPack['legislation'],
   reports: grpReports,
 }
@@ -37,7 +37,7 @@ const generic: ServerPack = {
   server: genServer as ServerPack['server'],
   departments: genDepartments,
   commands: genCommands as ServerPack['commands'],
-  presets: genPresets,
+  presets: genPresets as ServerPack['presets'],
   legislation: genLegislation as ServerPack['legislation'],
   reports: genReports,
 }

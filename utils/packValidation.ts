@@ -85,8 +85,10 @@ export function validatePackParts(p: PackParts, opts: { expectedId?: string } = 
       if (ids.has(c?.id)) errors.push(`commands.json: duplicate command id "${c.id}"`)
       ids.add(c?.id)
       const text = `${c?.text || ''} ${c?.label || ''} ${c?.palette?.title || ''}`
-      const unknown = Array.from(text.matchAll(/\{(\w+)\}/g)).map((m) => m[1]).filter((k) => k !== 'dept')
-      if (unknown.length) warnings.push(`commands.json ${c.id}: unknown placeholder(s) ${unknown.map((u) => `{${u}}`).join(', ')} (only {dept} is filled in)`)
+      // {dept}, {officer}, {time}… are automatic; any other {word} is asked for once per case.
+      // Only flag placeholders that can never work (start with a digit or contain spaces).
+      const bad = Array.from(text.matchAll(/{([^}]*)}/g)).map((m) => m[1]).filter((k) => !/^[a-zA-Z][a-zA-Z0-9_]{0,30}$/.test(k))
+      if (bad.length) warnings.push(`commands.json ${c.id}: invalid placeholder(s) ${bad.map((u) => `{${u}}`).join(', ')} (use letters, numbers and _ only)`)
     }
     if (!Array.isArray(commands.categories)) errors.push('commands.json: "categories" must be an array')
     if (!Array.isArray(commands.radio)) errors.push('commands.json: "radio" must be an array')
@@ -101,7 +103,28 @@ export function validatePackParts(p: PackParts, opts: { expectedId?: string } = 
 
   // presets.json
   if (!presets || typeof presets !== 'object') errors.push('presets.json: missing')
-  else for (const k of ['loadouts', 'chargeTemplates', 'events']) if (!Array.isArray(presets[k])) errors.push(`presets.json: "${k}" must be an array`)
+  else {
+    for (const k of ['loadouts', 'chargeTemplates', 'events']) if (!Array.isArray(presets[k])) errors.push(`presets.json: "${k}" must be an array`)
+    // Runbooks (optional)
+    const groupIds = new Set((presets.chargeTemplates || []).map((g: any) => g?.id))
+    const ACTIONS = ['arrestScript', 'arrestRecord', 'openArrestCenter']
+    if (presets.runbooks !== undefined && !Array.isArray(presets.runbooks)) errors.push('presets.json: "runbooks" must be an array')
+    ;(Array.isArray(presets.runbooks) ? presets.runbooks : []).forEach((rb: any, i: number) => {
+      const where = `presets.json runbooks[${i}]${rb?.id ? ` (${rb.id})` : ''}`
+      if (!rb?.id || !rb?.name) errors.push(`${where}: "id" and "name" are required`)
+      if (!Array.isArray(rb?.steps) || rb.steps.length === 0) return errors.push(`${where}: needs at least one step`)
+      rb.steps.forEach((s: any, j: number) => {
+        const at = `${where} step ${j + 1}`
+        if (s?.type === 'command' || s?.type === 'check') {
+          if (!s.text?.trim()) errors.push(`${at}: "text" is required`)
+        } else if (s?.type === 'charges') {
+          if (!groupIds.has(s.groupId)) errors.push(`${at}: charge group "${s.groupId}" is not in chargeTemplates`)
+        } else if (s?.type === 'action') {
+          if (!ACTIONS.includes(s.action)) errors.push(`${at}: "action" must be one of ${ACTIONS.join(', ')}`)
+        } else errors.push(`${at}: "type" must be command, check, charges or action`)
+      })
+    })
+  }
 
   // legislation.json
   if (!legislation || typeof legislation !== 'object') errors.push('legislation.json: missing')

@@ -127,11 +127,14 @@ export interface WeaponPreset {
   weapons: { weapon: string; ammo: string }[]
 }
 
+/** A charge group (e.g. "Store Robbery"): every rule break that commonly applies; officers untick what doesn't */
 export interface ChargeTemplate {
   id: string
   name: string
   description: string
+  /** Law codes exactly as in laws.json */
   chargeCodes: string[]
+  icon?: string
 }
 
 export interface EventPreset {
@@ -140,10 +143,28 @@ export interface EventPreset {
   icon: string
 }
 
+/** One step of a runbook. Command/check text may use {placeholders}. */
+export type RunbookStep =
+  | { type: 'command'; text: string; note?: string }
+  | { type: 'check'; text: string }
+  | { type: 'charges'; groupId: string; note?: string }
+  | { type: 'action'; action: 'arrestScript' | 'arrestRecord' | 'openArrestCenter'; note?: string }
+
+/** A scenario runbook (e.g. "Store Robbery"): the steps to work through, in order. */
+export interface Runbook {
+  id: string
+  name: string
+  description: string
+  icon?: string
+  steps: RunbookStep[]
+}
+
 export interface PresetsFile {
   loadouts: WeaponPreset[]
   chargeTemplates: ChargeTemplate[]
   events: EventPreset[]
+  /** Optional default runbooks for this server */
+  runbooks?: Runbook[]
 }
 
 export type LegislationDocType = 'traffic' | 'penal' | 'article7' | 'procedure'
