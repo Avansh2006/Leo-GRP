@@ -57,7 +57,7 @@ function Overlay({ children, onClose, label }: { children: React.ReactNode; onCl
 }
 
 /** Checklist for one group: everything ticked, officer unticks what doesn't apply. */
-function GroupChecklist({
+export function GroupChecklist({
   group,
   laws,
   existingCodes,

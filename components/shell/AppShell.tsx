@@ -16,6 +16,7 @@ import { useProductivity } from '@/contexts/ProductivityContext'
 import { useDuty } from '@/contexts/DutyContext'
 import { useFeature } from '@/servers'
 import SequenceBar from './SequenceBar'
+import RunbookBar from './RunbookBar'
 import NoticeBanners from './NoticeBanners'
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
@@ -61,6 +62,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Step-through command sequence */}
       <SequenceBar />
+      <RunbookBar />
 
       {/* Global Modals */}
       <OnboardingModal />

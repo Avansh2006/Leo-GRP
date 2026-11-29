@@ -439,5 +439,268 @@
       "name": "Checkpoint",
       "icon": "🛑"
     }
+  ],
+  "runbooks": [
+    {
+      "id": "rb_traffic_stop",
+      "icon": "🚦",
+      "name": "Traffic Stop",
+      "description": "Pull over, verify the driver and vehicle, issue fines",
+      "steps": [
+        {
+          "type": "check",
+          "text": "Bodycam attached and recording (refresh it if your POV just started)"
+        },
+        {
+          "type": "command",
+          "text": "/me activates the emergency lights and signals the {vehicle} with plate {plate} to pull over"
+        },
+        {
+          "type": "command",
+          "text": "/me connects PDA to the nearest {dept} cell tower"
+        },
+        {
+          "type": "command",
+          "text": "/me types plate {plate} into the PDA and checks the owner and registration in the {dept} database"
+        },
+        {
+          "type": "command",
+          "text": "/me approaches the driver's window and asks for license and registration"
+        },
+        {
+          "type": "check",
+          "text": "Tell the driver why they were stopped"
+        },
+        {
+          "type": "charges",
+          "groupId": "traffic_stop",
+          "note": "Untick anything the driver didn't do"
+        },
+        {
+          "type": "action",
+          "action": "openArrestCenter",
+          "note": "Issue each fine from the Arrest Command Center"
+        },
+        {
+          "type": "command",
+          "text": "/me saves bodycam, uploads it to the {dept} Cloud and continues recording"
+        }
+      ]
+    },
+    {
+      "id": "rb_store_robbery",
+      "icon": "🏪",
+      "name": "Store Robbery",
+      "description": "Respond, negotiate, detain, charge and process",
+      "steps": [
+        {
+          "type": "command",
+          "text": "/me refreshing bodycam"
+        },
+        {
+          "type": "command",
+          "text": "/do It is recording."
+        },
+        {
+          "type": "command",
+          "text": "{dept} to ALL: Store robbery in progress at {location}, requesting all available units!"
+        },
+        {
+          "type": "check",
+          "text": "Negotiate: hostages, demands, number of suspects"
+        },
+        {
+          "type": "check",
+          "text": "Suspect(s) detained and handcuffed (holster weapon first)"
+        },
+        {
+          "type": "command",
+          "text": "/me pats down {suspect} for weapons and illegal items"
+        },
+        {
+          "type": "command",
+          "text": "/me connects PDA to the nearest {dept} cell tower"
+        },
+        {
+          "type": "charges",
+          "groupId": "store_robbery",
+          "note": "Untick what this suspect didn't do"
+        },
+        {
+          "type": "action",
+          "action": "arrestScript",
+          "note": "Read the charges and rights to the suspect"
+        },
+        {
+          "type": "check",
+          "text": "Lawyer requested? Pause the timer in the Arrest Command Center"
+        },
+        {
+          "type": "command",
+          "text": "/me saves bodycam, uploads it to the {dept} Cloud and continues recording"
+        },
+        {
+          "type": "action",
+          "action": "arrestRecord",
+          "note": "Copy the arrest record for your report"
+        }
+      ]
+    },
+    {
+      "id": "rb_atm_robbery",
+      "icon": "🏧",
+      "name": "ATM Robbery",
+      "description": "Catch an ATM robbery in progress and process the suspect",
+      "steps": [
+        {
+          "type": "command",
+          "text": "/me refreshing bodycam"
+        },
+        {
+          "type": "command",
+          "text": "/do It is recording."
+        },
+        {
+          "type": "command",
+          "text": "{dept} to ALL: ATM being looted at {location}, units respond!"
+        },
+        {
+          "type": "check",
+          "text": "Suspect detained and handcuffed"
+        },
+        {
+          "type": "command",
+          "text": "/me pats down {suspect} for weapons, tools and illegal items"
+        },
+        {
+          "type": "command",
+          "text": "/me connects PDA to the nearest {dept} cell tower"
+        },
+        {
+          "type": "charges",
+          "groupId": "atm_robbery",
+          "note": "Untick what this suspect didn't do"
+        },
+        {
+          "type": "action",
+          "action": "arrestScript"
+        },
+        {
+          "type": "command",
+          "text": "/me saves bodycam, uploads it to the {dept} Cloud and continues recording"
+        },
+        {
+          "type": "action",
+          "action": "arrestRecord"
+        }
+      ]
+    },
+    {
+      "id": "rb_pursuit",
+      "icon": "🚓",
+      "name": "Vehicle Pursuit",
+      "description": "Call the pursuit, end it safely and charge the driver",
+      "steps": [
+        {
+          "type": "command",
+          "text": "{dept} to ALL: In pursuit of a {vehicle}, plate {plate}, near {location}. Requesting backup!"
+        },
+        {
+          "type": "check",
+          "text": "Keep updating direction of travel on the radio"
+        },
+        {
+          "type": "check",
+          "text": "Vehicle stopped, driver out and detained"
+        },
+        {
+          "type": "command",
+          "text": "/me pats down {suspect} for weapons and illegal items"
+        },
+        {
+          "type": "command",
+          "text": "/me types plate {plate} into the PDA and checks the owner and registration in the {dept} database"
+        },
+        {
+          "type": "charges",
+          "groupId": "vehicle_pursuit",
+          "note": "Untick what this driver didn't do"
+        },
+        {
+          "type": "action",
+          "action": "arrestScript"
+        },
+        {
+          "type": "command",
+          "text": "/me saves bodycam, uploads it to the {dept} Cloud and continues recording"
+        },
+        {
+          "type": "action",
+          "action": "arrestRecord"
+        }
+      ]
+    },
+    {
+      "id": "rb_arrest_processing",
+      "icon": "⚖️",
+      "name": "Arrest & DOC Processing",
+      "description": "From handcuffs to the cell, following the arrest procedure",
+      "steps": [
+        {
+          "type": "check",
+          "text": "Holster your weapon before any action; start the arrest timer"
+        },
+        {
+          "type": "command",
+          "text": "Sir/Ma'am, I am going to be putting you in handcuffs now, please stand still."
+        },
+        {
+          "type": "command",
+          "text": "/me pats down {suspect} for weapons and illegal items"
+        },
+        {
+          "type": "check",
+          "text": "Remove the mask and identify the suspect (passport)"
+        },
+        {
+          "type": "action",
+          "action": "openArrestCenter",
+          "note": "Add charges and issue fines"
+        },
+        {
+          "type": "action",
+          "action": "arrestScript",
+          "note": "Read the charges and rights"
+        },
+        {
+          "type": "check",
+          "text": "Lawyer requested? Pause the timer; wait for the lawyer per procedure"
+        },
+        {
+          "type": "command",
+          "text": "/me grabs the detainee by left arm"
+        },
+        {
+          "type": "command",
+          "text": "/me takes a universal size jumpsuit from behind the counter."
+        },
+        {
+          "type": "command",
+          "text": "/me drops the jumpsuit on the bed"
+        },
+        {
+          "type": "check",
+          "text": "Issue wanted stars on the PDA separately for each crime; lock the cell"
+        },
+        {
+          "type": "command",
+          "text": "/me saves bodycam, uploads it to the {dept} Cloud and continues recording"
+        },
+        {
+          "type": "action",
+          "action": "arrestRecord"
+        }
+      ]
+    }
   ]
 }

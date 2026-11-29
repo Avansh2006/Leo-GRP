@@ -31,17 +31,19 @@ export default function Header({ onToggleMobileSidebar }: HeaderProps) {
   const getSectionTitle = () => {
     switch (pathname) {
       case '/':
-        return 'DASHBOARD'
+        return t('nav.dashboard')
       case '/bodycam-commands':
-        return 'BODYCAM COMMANDS'
+        return t('nav.commands')
       case '/patrolman-guide':
-        return 'PATROLMAN GUIDE'
+        return t('nav.legislation')
+      case '/runbooks':
+        return t('nav.runbooks')
       case '/reports':
-        return 'REPORTS & DUTY'
+        return t('nav.reports')
       case '/profile':
-        return 'OFFICER PROFILE'
+        return t('nav.profile')
       default:
-        return 'OPERATIONS CENTER'
+        return t('header.operations')
     }
   }
 
